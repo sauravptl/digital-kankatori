@@ -1,0 +1,74 @@
+:root {
+  --lavender-silk: #EDE3F6;
+  --lavender-mid: #D8C8E8;
+  --plum-satin: #5D2A52;
+  --plum-deep: #3D1835;
+  --parchment: #FAF5EF;
+  --gold-antique: #C8A252;
+  --gold-light: #E7CF8B;
+  --olive-ink: #4C6B43;
+  --maroon-ink: #5E2346;
+
+  --font-serif: 'Noto Serif Gujarati', Georgia, serif;
+  --font-sans: 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  color: var(--maroon-ink);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(231, 207, 139, 0.18), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(93, 42, 82, 0.22), transparent 50%),
+    linear-gradient(135deg, #2d1428 0%, #4b2847 48%, #261022 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+.phone-shell {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  position: relative;
+  background-color: var(--lavender-silk);
+  color: var(--maroon-ink);
+  box-shadow: 0 24px 64px rgba(24, 9, 21, 0.45);
+  overflow-x: clip;
+}
+
+.font-serif-gu {
+  font-family: var(--font-serif);
+}
+
+.font-sans-gu {
+  font-family: var(--font-sans);
+}
+
+@media (max-width: 430px) {
+  body {
+    background: var(--lavender-silk);
+  }
+
+  .phone-shell {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
