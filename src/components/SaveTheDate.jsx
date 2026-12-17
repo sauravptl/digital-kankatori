@@ -3,6 +3,15 @@ import { KANKOTRI_DATA } from '../data/kankotriData';
 import { downloadWeddingIcs } from '../utils/calendarIcs';
 import './SaveTheDate.css';
 
+const HEART_PATH_VARIANTS = {
+  hidden: { pathLength: 0, opacity: 0.2 },
+  visible: {
+    pathLength: [0, 1.05, 1],
+    opacity: 1,
+    transition: { duration: 1.35, ease: 'easeInOut' },
+  },
+};
+
 function WeddingHeartOverlay({ animateInView }) {
   const heartPath =
     'M28 45 C14 35, 6 25, 7 16 C8 8, 17 5, 24 11 C26 13, 27.5 15, 28 16.5 C28.5 15, 30 13, 32 11 C39 5, 48 8, 49 16 C50 25, 42 35, 28 45 Z';
@@ -22,10 +31,7 @@ function WeddingHeartOverlay({ animateInView }) {
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          initial={{ pathLength: 0, opacity: 0.2 }}
-          whileInView={{ pathLength: [0, 1.05, 1], opacity: 1 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 1.35, ease: 'easeInOut' }}
+          variants={HEART_PATH_VARIANTS}
         />
       ) : (
         <path
@@ -90,23 +96,40 @@ export default function SaveTheDate() {
               />
             ))}
 
-            {days.map((item) =>
-              item.isWeddingDay ? (
+            {days.map((item) => {
+              if (!item.isWeddingDay) {
+                return (
+                  <div key={item.day} className="save-date-day">
+                    <span className="save-date-day__num">{item.gujarati}</span>
+                  </div>
+                );
+              }
+
+              return animateHeartInView ? (
+                <motion.div
+                  key={item.day}
+                  className="save-date-day save-date-day--wedding"
+                  data-testid="wedding-day-cell"
+                  aria-label={`શુભ લગ્ન તારીખ ${item.gujarati}`}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.4 }}
+                >
+                  <WeddingHeartOverlay animateInView />
+                  <span className="save-date-day__num">{item.gujarati}</span>
+                </motion.div>
+              ) : (
                 <div
                   key={item.day}
                   className="save-date-day save-date-day--wedding"
                   data-testid="wedding-day-cell"
                   aria-label={`શુભ લગ્ન તારીખ ${item.gujarati}`}
                 >
-                  <WeddingHeartOverlay animateInView={animateHeartInView} />
+                  <WeddingHeartOverlay animateInView={false} />
                   <span className="save-date-day__num">{item.gujarati}</span>
                 </div>
-              ) : (
-                <div key={item.day} className="save-date-day">
-                  <span className="save-date-day__num">{item.gujarati}</span>
-                </div>
-              )
-            )}
+              );
+            })}
           </div>
 
           <p className="save-date-caption">{weddingCaption}</p>

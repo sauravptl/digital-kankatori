@@ -22,12 +22,15 @@ vi.mock('../utils/calendarIcs', () => ({
 import { KANKOTRI_DATA } from '../data/kankotriData';
 import SaveTheDate from './SaveTheDate';
 
+const observedTargets = [];
+
 class MockIntersectionObserver {
   constructor(callback) {
     this.callback = callback;
   }
 
   observe(target) {
+    observedTargets.push(target);
     this.callback([{ isIntersecting: true, target }]);
   }
 
@@ -38,6 +41,7 @@ class MockIntersectionObserver {
 
 describe('SaveTheDate', () => {
   beforeEach(() => {
+    observedTargets.length = 0;
     vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
   });
 
@@ -78,6 +82,9 @@ describe('SaveTheDate', () => {
     const weddingDayCell = screen.getByTestId('wedding-day-cell');
     expect(weddingDayCell).toHaveTextContent('૨');
     expect(weddingDayCell.querySelector('[data-testid="wedding-day-heart"]')).toBeInTheDocument();
+
+    expect(observedTargets).toContain(weddingDayCell);
+    expect(observedTargets.some((el) => el.tagName?.toLowerCase() === 'path')).toBe(false);
   });
 
   test('renders wedding caption and calls downloadWeddingIcs when કૅલેન્ડરમાં ઉમેરો is clicked', async () => {
