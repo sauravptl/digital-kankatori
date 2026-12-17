@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import CurtainReveal from './components/CurtainReveal';
 import EventsSection from './components/EventsSection';
 import FamilyAndVenue from './components/FamilyAndVenue';
@@ -13,6 +13,12 @@ import { getGuestName } from './utils/guestPersonalization';
 
 const WEDDING_AUDIO_SRC = '/assets/audio/wedding-theme.mp3';
 
+function scrollToTop(behavior) {
+  if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+    window.scrollTo({ top: 0, behavior });
+  }
+}
+
 /**
  * Root Digital Kankotri experience connecting curtain reveal, hero, invitation folio,
  * Save-the-Date calendar, ceremony timeline, family/venue details, and floating controls.
@@ -22,19 +28,29 @@ export default function App() {
   const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
   const { isPlaying, toggleAudio, startAudio } = useAudioPlayer(WEDDING_AUDIO_SRC);
 
+  useEffect(() => {
+    if (typeof document === 'undefined' || isCurtainOpen) {
+      return undefined;
+    }
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isCurtainOpen]);
+
   const guestName = getGuestName(
     typeof window !== 'undefined' ? window.location.search : ''
   );
 
   const handleOpenCurtain = () => {
+    scrollToTop('auto');
     setIsCurtainOpen(true);
     startAudio();
   };
 
   const handleReplayCurtain = () => {
-    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    scrollToTop('smooth');
     document.getElementById('hero')?.scrollIntoView?.({ behavior: 'smooth' });
     setIsCurtainOpen(false);
   };

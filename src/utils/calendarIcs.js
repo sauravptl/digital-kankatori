@@ -59,7 +59,12 @@ export function downloadWeddingIcs() {
   link.href = objectUrl;
   link.download = ICS_FILENAME;
   document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(objectUrl);
+  try {
+    link.click();
+  } finally {
+    link.remove();
+    globalThis.setTimeout(() => {
+      URL.revokeObjectURL?.(objectUrl);
+    }, 1000);
+  }
 }

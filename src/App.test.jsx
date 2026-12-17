@@ -19,9 +19,13 @@ vi.mock('framer-motion', async (importOriginal) => {
 import App from './App';
 
 describe('App', () => {
+  const originalScrollTo = window.scrollTo;
+  const originalScrollIntoView = Element.prototype.scrollIntoView;
+
   beforeEach(() => {
     vi.clearAllMocks();
     window.history.replaceState({}, '', '/');
+    document.body.style.overflow = '';
     window.scrollTo = vi.fn();
     Element.prototype.scrollIntoView = vi.fn();
 
@@ -46,6 +50,9 @@ describe('App', () => {
 
   afterEach(() => {
     window.history.replaceState({}, '', '/');
+    document.body.style.overflow = '';
+    window.scrollTo = originalScrollTo;
+    Element.prototype.scrollIntoView = originalScrollIntoView;
     mockUseReducedMotion.mockReturnValue(false);
     vi.unstubAllGlobals();
     vi.clearAllMocks();
@@ -121,5 +128,31 @@ describe('App', () => {
     // Replay curtain brings back the curtain overlay
     await user.click(screen.getByRole('button', { name: 'ફરી જુઓ' }));
     expect(screen.getByRole('dialog', { name: 'શુભ વિવાહ પડદો' })).toBeInTheDocument();
+  });
+
+  test('locks body overflow while curtain is closed, restores it and resets scroll on open, and cleans up on unmount', async () => {
+    mockUseReducedMotion.mockReturnValue(true);
+    document.body.style.overflow = 'auto';
+
+    const user = userEvent.setup();
+    const { unmount } = render(<App />);
+
+    // Closed curtain locks document.body overflow
+    expect(document.body.style.overflow).toBe('hidden');
+
+    // Opening curtain restores previous overflow and resets scroll to top
+    await user.click(screen.getByRole('button', { name: 'આગળ વધો' }));
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'શુભ વિવાહ પડદો' })).not.toBeInTheDocument();
+    });
+    expect(document.body.style.overflow).toBe('auto');
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'auto' });
+
+    // Replaying curtain re-locks overflow, and unmounting while closed restores it
+    await user.click(screen.getByRole('button', { name: 'ફરી જુઓ' }));
+    expect(document.body.style.overflow).toBe('hidden');
+
+    unmount();
+    expect(document.body.style.overflow).toBe('auto');
   });
 });

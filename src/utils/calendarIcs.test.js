@@ -27,10 +27,13 @@ describe('generateWeddingIcs', () => {
 
 describe('downloadWeddingIcs', () => {
   afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
-  test('triggers download of Drashti-Dhruvin-Wedding.ics via object URL', () => {
+  test('triggers download of Drashti-Dhruvin-Wedding.ics via object URL and defers revokeObjectURL by 1000ms', () => {
+    vi.useFakeTimers();
     const createObjectURL = vi.fn(() => 'blob:mock-ics-url');
     const revokeObjectURL = vi.fn();
     vi.stubGlobal('URL', { createObjectURL, revokeObjectURL });
@@ -53,6 +56,41 @@ describe('downloadWeddingIcs', () => {
     expect(anchor.href).toBe('blob:mock-ics-url');
     expect(anchor.download).toBe('Drashti-Dhruvin-Wedding.ics');
     expect(clickSpy).toHaveBeenCalledTimes(1);
+    expect(anchor.remove).toHaveBeenCalledTimes(1);
+    expect(revokeObjectURL).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(999);
+    expect(revokeObjectURL).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(1);
+    expect(revokeObjectURL).toHaveBeenCalledTimes(1);
+    expect(revokeObjectURL).toHaveBeenCalledWith('blob:mock-ics-url');
+  });
+
+  test('removes anchor element and still schedules revokeObjectURL if click throws', () => {
+    vi.useFakeTimers();
+    const createObjectURL = vi.fn(() => 'blob:mock-ics-url');
+    const revokeObjectURL = vi.fn();
+    vi.stubGlobal('URL', { createObjectURL, revokeObjectURL });
+
+    const clickSpy = vi.fn(() => {
+      throw new Error('click failed');
+    });
+    const anchor = {
+      href: '',
+      download: '',
+      click: clickSpy,
+      remove: vi.fn(),
+    };
+    vi.spyOn(document, 'createElement').mockReturnValue(anchor);
+    vi.spyOn(document.body, 'appendChild').mockImplementation(() => anchor);
+
+    expect(() => downloadWeddingIcs()).toThrow('click failed');
+    expect(anchor.remove).toHaveBeenCalledTimes(1);
+    expect(revokeObjectURL).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(1000);
+    expect(revokeObjectURL).toHaveBeenCalledTimes(1);
     expect(revokeObjectURL).toHaveBeenCalledWith('blob:mock-ics-url');
   });
 });
