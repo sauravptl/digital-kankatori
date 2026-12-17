@@ -13,7 +13,8 @@ const PETAL_SPECS = [
 ];
 
 /**
- * Full-bleed mandap couple hero scene with Ganesha invocation, replay button, and invitation CTA.
+ * Full-bleed mandap couple hero scene with upper-sky Ganesha invocation, couple names,
+ * replay control, and bottom invitation CTA matching the video layout.
  */
 export default function HeroSection({ onReplayCurtain, onScrollToInvitation }) {
   const shouldReduceMotion = Boolean(useReducedMotion());
@@ -43,7 +44,7 @@ export default function HeroSection({ onReplayCurtain, onScrollToInvitation }) {
                 y: '105vh',
                 x: [0, petal.drift, -petal.drift * 0.5, petal.drift * 0.3],
                 rotate: [0, petal.rotate, petal.rotate * 2],
-                opacity: [0, 0.85, 0.85, 0],
+                opacity: [0, 0.82, 0.82, 0],
               }}
               transition={{
                 duration: petal.duration,
@@ -87,9 +88,7 @@ export default function HeroSection({ onReplayCurtain, onScrollToInvitation }) {
           className="hero-ganesha-emblem"
         />
         <p className="hero-invocation">{KANKOTRI_DATA.invocations.ganesh}</p>
-      </div>
 
-      <div className="hero-bottom">
         <h1 className="hero-names">
           <span>{KANKOTRI_DATA.couple.bride}</span>
           <span className="hero-names__amp">&amp;</span>
@@ -97,7 +96,9 @@ export default function HeroSection({ onReplayCurtain, onScrollToInvitation }) {
         </h1>
 
         <p className="hero-subtitle">{KANKOTRI_DATA.couple.weddingSubtitle}</p>
+      </div>
 
+      <div className="hero-bottom">
         <button
           type="button"
           className="hero-cta-btn"
@@ -105,8 +106,8 @@ export default function HeroSection({ onReplayCurtain, onScrollToInvitation }) {
         >
           <span>અમારું નિમંત્રણ</span>
           <svg
-            width="16"
-            height="16"
+            width="15"
+            height="15"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -115,8 +116,7 @@ export default function HeroSection({ onReplayCurtain, onScrollToInvitation }) {
             strokeLinejoin="round"
             aria-hidden="true"
           >
-            <path d="M12 5v14" />
-            <path d="m19 12-7 7-7-7" />
+            <path d="m6 9 6 6 6-6" />
           </svg>
         </button>
       </div>

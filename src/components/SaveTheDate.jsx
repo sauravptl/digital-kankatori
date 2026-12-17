@@ -1,42 +1,39 @@
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { KANKOTRI_DATA } from '../data/kankotriData';
 import { downloadWeddingIcs } from '../utils/calendarIcs';
 import './SaveTheDate.css';
 
-const HEART_PATH_VARIANTS = {
-  hidden: { pathLength: 0, opacity: 0.2 },
-  visible: {
-    pathLength: [0, 1.05, 1],
-    opacity: 1,
-    transition: { duration: 1.35, ease: 'easeInOut' },
-  },
-};
+const HEART_HOP_SEQUENCE = [1, 6, 13, 19, 23, 27, 15, 2];
+const HEART_HOP_INTERVAL_MS = 210;
 
-function WeddingHeartOverlay({ animateInView }) {
-  const heartPath =
-    'M28 45 C14 35, 6 25, 7 16 C8 8, 17 5, 24 11 C26 13, 27.5 15, 28 16.5 C28.5 15, 30 13, 32 11 C39 5, 48 8, 49 16 C50 25, 42 35, 28 45 Z';
+const HEART_PATH =
+  'M28 45 C14 35, 6 25, 7 16 C8 8, 17 5, 24 11 C26 13, 27.5 15, 28 16.5 C28.5 15, 30 13, 32 11 C39 5, 48 8, 49 16 C50 25, 42 35, 28 45 Z';
 
+function WeddingHeartOverlay({ animateDraw, isWeddingHeart = true }) {
   return (
     <svg
       className="save-date-heart-svg"
-      data-testid="wedding-day-heart"
+      data-testid={isWeddingHeart ? 'wedding-day-heart' : undefined}
       viewBox="0 0 56 52"
       fill="none"
       aria-hidden="true"
     >
-      {animateInView ? (
+      {animateDraw ? (
         <motion.path
-          d={heartPath}
-          stroke="#9E2A4B"
+          d={HEART_PATH}
+          stroke="#4b1932"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          variants={HEART_PATH_VARIANTS}
+          initial={{ pathLength: 0, opacity: 0.25 }}
+          animate={{ pathLength: [0, 1.05, 1], opacity: 1 }}
+          transition={{ duration: 0.95, ease: 'easeInOut' }}
         />
       ) : (
         <path
-          d={heartPath}
-          stroke="#9E2A4B"
+          d={HEART_PATH}
+          stroke="#4b1932"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -47,13 +44,45 @@ function WeddingHeartOverlay({ animateInView }) {
 }
 
 /**
- * Arched parchment Save-the-Date calendar for February 2027 highlighting wedding day ૨
- * with a hand-drawn SVG heart and .ics download action.
+ * Arched parchment Save-the-Date calendar matching the video's floral top strip,
+ * overlapping plum wax seal, hopping hand-drawn heart, and .ics download action.
  */
 export default function SaveTheDate() {
   const shouldReduceMotion = Boolean(useReducedMotion());
   const hasIntersectionObserver = typeof IntersectionObserver !== 'undefined';
   const animateHeartInView = hasIntersectionObserver && !shouldReduceMotion;
+
+  const [activeHopDay, setActiveHopDay] = useState(
+    KANKOTRI_DATA.calendar.weddingDay
+  );
+  const [hasSettled, setHasSettled] = useState(!animateHeartInView);
+  const hasStartedHopRef = useRef(false);
+  const hopTimersRef = useRef([]);
+
+  useEffect(() => {
+    return () => {
+      hopTimersRef.current.forEach((timerId) => window.clearTimeout(timerId));
+      hopTimersRef.current = [];
+    };
+  }, []);
+
+  const startHeartHopSequence = () => {
+    if (!animateHeartInView || hasStartedHopRef.current) {
+      return;
+    }
+    hasStartedHopRef.current = true;
+    setHasSettled(false);
+
+    HEART_HOP_SEQUENCE.forEach((dayNumber, index) => {
+      const timerId = window.setTimeout(() => {
+        setActiveHopDay(dayNumber);
+        if (index === HEART_HOP_SEQUENCE.length - 1) {
+          setHasSettled(true);
+        }
+      }, index * HEART_HOP_INTERVAL_MS);
+      hopTimersRef.current.push(timerId);
+    });
+  };
 
   const { monthTitle, weddingCaption, weekdays, offset, days } =
     KANKOTRI_DATA.calendar;
@@ -64,18 +93,29 @@ export default function SaveTheDate() {
       className="save-date-section"
       aria-label="તારીખ સાચવો"
     >
+      <p className="save-date-kicker">તારીખ સાચવો</p>
+
+      <div className="save-date-floral-banner" aria-hidden="true">
+        <img
+          src="/assets/generated/card-floral-cover.png"
+          alt=""
+          className="save-date-floral-banner__img"
+        />
+      </div>
+
       <div className="save-date-arch">
-        <div className="save-date-arch__inner">
+        <div className="save-date-seal">
           <img
             src="/assets/pdf/crest-monogram.png"
             alt="શુભ વિવાહ મોનોગ્રામ"
             className="save-date-crest"
           />
+        </div>
 
-          <p className="save-date-kicker">તારીખ સાચવો</p>
+        <div className="save-date-arch__inner">
           <h2 className="save-date-month">{monthTitle}</h2>
 
-          <div className="save-date-weekdays" aria-hidden="false">
+          <div className="save-date-weekdays">
             {weekdays.map((weekday) => (
               <span key={weekday} className="save-date-weekday">
                 {weekday}
@@ -97,13 +137,37 @@ export default function SaveTheDate() {
             ))}
 
             {days.map((item) => {
+              const showHopHeartHere =
+                animateHeartInView &&
+                !hasSettled &&
+                !item.isWeddingDay &&
+                activeHopDay === item.day;
+
               if (!item.isWeddingDay) {
                 return (
                   <div key={item.day} className="save-date-day">
+                    {showHopHeartHere ? (
+                      <motion.div
+                        className="save-date-hop-wrap"
+                        initial={{ scale: 0.72, opacity: 0.6 }}
+                        animate={{ scale: 1, opacity: 0.92 }}
+                        transition={{ duration: 0.14 }}
+                      >
+                        <WeddingHeartOverlay
+                          animateDraw={false}
+                          isWeddingHeart={false}
+                        />
+                      </motion.div>
+                    ) : null}
                     <span className="save-date-day__num">{item.gujarati}</span>
                   </div>
                 );
               }
+
+              const showWeddingHeart =
+                !animateHeartInView ||
+                !hasStartedHopRef.current ||
+                (hasSettled && activeHopDay === item.day);
 
               return animateHeartInView ? (
                 <motion.div
@@ -111,11 +175,13 @@ export default function SaveTheDate() {
                   className="save-date-day save-date-day--wedding"
                   data-testid="wedding-day-cell"
                   aria-label={`શુભ લગ્ન તારીખ ${item.gujarati}`}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.4 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  whileInView={{ opacity: 1 }}
+                  onViewportEnter={startHeartHopSequence}
                 >
-                  <WeddingHeartOverlay animateInView />
+                  {showWeddingHeart ? (
+                    <WeddingHeartOverlay animateDraw={hasSettled} />
+                  ) : null}
                   <span className="save-date-day__num">{item.gujarati}</span>
                 </motion.div>
               ) : (
@@ -125,7 +191,7 @@ export default function SaveTheDate() {
                   data-testid="wedding-day-cell"
                   aria-label={`શુભ લગ્ન તારીખ ${item.gujarati}`}
                 >
-                  <WeddingHeartOverlay animateInView={false} />
+                  <WeddingHeartOverlay animateDraw={false} />
                   <span className="save-date-day__num">{item.gujarati}</span>
                 </div>
               );
@@ -140,8 +206,8 @@ export default function SaveTheDate() {
             onClick={() => downloadWeddingIcs()}
           >
             <svg
-              width="16"
-              height="16"
+              width="15"
+              height="15"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"

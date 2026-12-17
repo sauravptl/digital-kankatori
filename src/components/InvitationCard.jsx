@@ -4,9 +4,35 @@ import { KANKOTRI_DATA } from '../data/kankotriData';
 import { sanitizeGuestName } from '../utils/guestPersonalization';
 import './InvitationCard.css';
 
+function CornerFloralAccent({ className }) {
+  return (
+    <svg
+      className={className}
+      width="68"
+      height="68"
+      viewBox="0 0 68 68"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M8 58 C12 36, 28 16, 56 10"
+        stroke="rgba(164, 118, 128, 0.55)"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+      <circle cx="18" cy="18" r="8" fill="#E9B8C8" opacity="0.82" />
+      <circle cx="18" cy="18" r="4" fill="#D48CA6" opacity="0.85" />
+      <circle cx="32" cy="13" r="5.5" fill="#DFC7E8" opacity="0.85" />
+      <circle cx="13" cy="33" r="5.5" fill="#DFC7E8" opacity="0.85" />
+      <ellipse cx="44" cy="11" rx="4" ry="2.2" transform="rotate(-18 44 11)" fill="#A8B896" opacity="0.8" />
+      <ellipse cx="11" cy="45" rx="2.2" ry="4" transform="rotate(-12 11 45)" fill="#A8B896" opacity="0.8" />
+    </svg>
+  );
+}
+
 /**
- * Interactive unsealing invitation card revealing invocations, personalized guest greeting,
- * Gujarati poem, and Vikram Samvat 2083 wedding invitation copy.
+ * Interactive unsealing invitation card matching the video's satin-wrapped lavender floral cover
+ * that opens into a blush-cream parchment folio with Gujarati copy.
  */
 export default function InvitationCard({ guestName = '' }) {
   const [isUnsealed, setIsUnsealed] = useState(false);
@@ -28,7 +54,7 @@ export default function InvitationCard({ guestName = '' }) {
         left: 0,
         right: 0,
         zIndex: 3,
-        transition: { duration: 0.68, ease: [0.22, 1, 0.36, 1] },
+        transition: { duration: 0.72, delay: 0.14, ease: [0.22, 1, 0.36, 1] },
       };
 
   return (
@@ -38,9 +64,7 @@ export default function InvitationCard({ guestName = '' }) {
       aria-label="અમારું નિમંત્રણ"
     >
       <div className="invitation-section__header">
-        <span className="invitation-section__line" aria-hidden="true" />
         <p className="invitation-section__kicker">અમારું નિમંત્રણ</p>
-        <span className="invitation-section__line" aria-hidden="true" />
       </div>
 
       <div className="invitation-folio-stage">
@@ -58,28 +82,34 @@ export default function InvitationCard({ guestName = '' }) {
                 alt="કંકોત્રી ફૂલોનું આવરણ"
                 className="invitation-cover__art"
               />
-              <div className="invitation-cover__scrim" aria-hidden="true" />
               <div className="invitation-cover__frame" aria-hidden="true" />
 
-              <div className="invitation-cover__content">
-                <img
-                  src="/assets/pdf/crest-monogram.png"
-                  alt="શુભ વિવાહ મોનોગ્રામ"
-                  className="invitation-cover__crest"
-                />
-                <p className="invitation-cover__title">{KANKOTRI_DATA.title}</p>
-                <p className="invitation-cover__couple">
-                  {KANKOTRI_DATA.couple.bride} &amp; {KANKOTRI_DATA.couple.groom}
-                </p>
+              <motion.div
+                className="invitation-cover__ribbon"
+                aria-hidden="true"
+                initial={{ x: 0, opacity: 1 }}
+                exit={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { x: '-105%', opacity: 0, transition: { duration: 0.35, ease: 'easeIn' } }
+                }
+              />
 
-                <button
-                  type="button"
-                  className="invitation-seal-btn"
-                  onClick={() => setIsUnsealed(true)}
-                >
-                  <span>ખોલવા માટે ટૅપ કરો</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                className="invitation-seal-btn"
+                aria-label="ખોલવા માટે ટૅપ કરો"
+                onClick={() => setIsUnsealed(true)}
+              >
+                <span className="invitation-seal-btn__crest-ring">
+                  <img
+                    src="/assets/pdf/crest-monogram.png"
+                    alt="શુભ વિવાહ મોનોગ્રામ"
+                    className="invitation-cover__crest"
+                  />
+                </span>
+                <span className="invitation-seal-btn__hint">ખોલવા માટે ટૅપ કરો</span>
+              </button>
             </motion.div>
           ) : null}
         </AnimatePresence>
@@ -91,7 +121,7 @@ export default function InvitationCard({ guestName = '' }) {
             initial={
               shouldReduceMotion
                 ? { opacity: 1 }
-                : { opacity: 0, rotateY: 18, scale: 0.98 }
+                : { opacity: 0, rotateY: 16, scale: 0.98 }
             }
             animate={{ opacity: 1, rotateY: 0, scale: 1 }}
             transition={
@@ -101,6 +131,9 @@ export default function InvitationCard({ guestName = '' }) {
             }
           >
             <div className="invitation-inside__inner-border">
+              <CornerFloralAccent className="invitation-corner invitation-corner--tl" />
+              <CornerFloralAccent className="invitation-corner invitation-corner--tr" />
+
               <div className="invitation-invocations">
                 <p className="invitation-invocation-primary">
                   {KANKOTRI_DATA.invocations.ganesh}
@@ -117,8 +150,8 @@ export default function InvitationCard({ guestName = '' }) {
               <p className="invitation-greeting">{greetingLine}</p>
 
               <blockquote className="invitation-poem">
-                {KANKOTRI_DATA.invitation.poem.map((line) => (
-                  <p key={line} className="invitation-poem__line">
+                {KANKOTRI_DATA.invitation.poem.map((line, index) => (
+                  <p key={`${index}-${line.slice(0, 8)}`} className="invitation-poem__line">
                     {line}
                   </p>
                 ))}
@@ -150,6 +183,8 @@ export default function InvitationCard({ guestName = '' }) {
                     {KANKOTRI_DATA.couple.groom}
                   </span>
                 </p>
+
+                <div className="invitation-divider" aria-hidden="true" />
 
                 <p className="invitation-muhurat">
                   {KANKOTRI_DATA.invitation.muhuratParagraph}
