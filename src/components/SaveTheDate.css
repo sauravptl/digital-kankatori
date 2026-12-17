@@ -1,0 +1,146 @@
+.save-date-section {
+  padding: 1.5rem 1.1rem 2.25rem;
+  background: linear-gradient(
+    180deg,
+    var(--lavender-silk) 0%,
+    #e4d5f0 100%
+  );
+}
+
+.save-date-arch {
+  background-color: var(--parchment);
+  border: 1.5px solid var(--gold-antique);
+  border-top-left-radius: 200px;
+  border-top-right-radius: 200px;
+  border-bottom-left-radius: 1.4rem;
+  border-bottom-right-radius: 1.4rem;
+  padding: 0.65rem;
+  box-shadow:
+    0 20px 44px rgba(61, 24, 53, 0.16),
+    0 4px 12px rgba(200, 162, 82, 0.18);
+}
+
+.save-date-arch__inner {
+  border: 1px solid rgba(200, 162, 82, 0.65);
+  border-top-left-radius: 192px;
+  border-top-right-radius: 192px;
+  border-bottom-left-radius: 1.05rem;
+  border-bottom-right-radius: 1.05rem;
+  padding: 1.75rem 1.05rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at top center, rgba(231, 207, 139, 0.16), transparent 48%),
+    var(--parchment);
+}
+
+.save-date-crest {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin-bottom: 0.45rem;
+}
+
+.save-date-kicker {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--olive-ink);
+  letter-spacing: 0.06em;
+}
+
+.save-date-month {
+  margin: 0.2rem 0 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--plum-satin);
+}
+
+.save-date-weekdays,
+.save-date-days-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.save-date-weekdays {
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(200, 162, 82, 0.42);
+}
+
+.save-date-weekday {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--olive-ink);
+}
+
+.save-date-day {
+  position: relative;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--maroon-ink);
+}
+
+.save-date-day--wedding {
+  color: #7d1935;
+  font-weight: 700;
+}
+
+.save-date-day__num {
+  position: relative;
+  z-index: 1;
+}
+
+.save-date-heart-svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 44px;
+  height: 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.save-date-caption {
+  margin: 1.05rem 0 0.95rem;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--plum-satin);
+}
+
+.save-date-ics-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.4rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--gold-antique);
+  background: linear-gradient(135deg, var(--plum-satin) 0%, var(--plum-deep) 100%);
+  color: var(--parchment);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(61, 24, 53, 0.24);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.save-date-ics-btn:hover {
+  transform: translateY(-1px);
+}
+
+.save-date-ics-btn:active {
+  transform: scale(0.97);
+}
