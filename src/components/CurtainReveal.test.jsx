@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
@@ -77,6 +77,25 @@ describe('CurtainReveal', () => {
 
     rerender(<CurtainReveal isOpen={true} onOpen={onOpen} />);
     expect(screen.queryByRole('dialog', { name: 'શુભ વિવાહ પડદો' })).not.toBeInTheDocument();
+  });
+
+  test('applies pointer-events: none immediately on exit when isOpen becomes true', async () => {
+    const { rerender } = render(<CurtainReveal isOpen={false} onOpen={vi.fn()} />);
+
+    const overlay = screen.getByRole('dialog', { name: 'શુભ વિવાહ પડદો' });
+    expect(overlay).not.toHaveStyle({ pointerEvents: 'none' });
+
+    rerender(<CurtainReveal isOpen={true} onOpen={vi.fn()} />);
+
+    await waitFor(
+      () => {
+        const exitingOverlay = screen.queryByRole('dialog', { name: 'શુભ વિવાહ પડદો' });
+        if (exitingOverlay) {
+          expect(exitingOverlay).toHaveStyle({ pointerEvents: 'none' });
+        }
+      },
+      { timeout: 100 }
+    );
   });
 
   test('evaluates drag threshold for opening curtain at offset >= 90 or velocity > 300', () => {

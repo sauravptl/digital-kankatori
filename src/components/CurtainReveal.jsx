@@ -135,7 +135,10 @@ export default function CurtainReveal({ isOpen = false, onOpen }) {
             pointerEvents: 'none',
             transition: shouldReduceMotion
               ? { duration: 0 }
-              : { duration: 0.65, delay: 0.25 },
+              : {
+                  opacity: { duration: 0.65, delay: 0.25 },
+                  pointerEvents: { duration: 0, delay: 0 },
+                },
           }}
         >
           <div className="curtain-stage">
