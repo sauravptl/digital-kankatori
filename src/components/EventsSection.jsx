@@ -77,7 +77,7 @@ export default function EventsSection() {
                       className="event-card"
                       initial={{ opacity: 0, y: 14 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.25 }}
+                      viewport={{ once: true, amount: 0.08 }}
                       transition={{ duration: 0.4, delay: index * 0.06 }}
                     >
                       {cardBody}

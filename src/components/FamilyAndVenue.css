@@ -45,8 +45,9 @@
 .swing-frame__img {
   display: block;
   width: 100%;
-  max-height: 240px;
-  object-fit: cover;
+  height: auto;
+  max-height: 320px;
+  object-fit: contain;
   object-position: center;
 }
 
@@ -56,8 +57,8 @@
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(250, 245, 239, 0) 56%,
-    rgba(250, 245, 239, 0.72) 84%,
+    rgba(250, 245, 239, 0) 82%,
+    rgba(250, 245, 239, 0.55) 93%,
     var(--parchment) 100%
   );
 }
