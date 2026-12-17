@@ -1,62 +1,78 @@
+import { useState } from 'react';
+import CurtainReveal from './components/CurtainReveal';
+import EventsSection from './components/EventsSection';
+import FamilyAndVenue from './components/FamilyAndVenue';
+import FloatingControls from './components/FloatingControls';
+import GuestLinkModal from './components/GuestLinkModal';
+import HeroSection from './components/HeroSection';
+import InvitationCard from './components/InvitationCard';
+import SaveTheDate from './components/SaveTheDate';
+import { KANKOTRI_DATA } from './data/kankotriData';
+import { useAudioPlayer } from './hooks/useAudioPlayer';
+import { getGuestName } from './utils/guestPersonalization';
+
+const WEDDING_AUDIO_SRC = '/assets/audio/wedding-theme.mp3';
+
+/**
+ * Root Digital Kankotri experience connecting curtain reveal, hero, invitation folio,
+ * Save-the-Date calendar, ceremony timeline, family/venue details, and floating controls.
+ */
 export default function App() {
+  const [isCurtainOpen, setIsCurtainOpen] = useState(false);
+  const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
+  const { isPlaying, toggleAudio, startAudio } = useAudioPlayer(WEDDING_AUDIO_SRC);
+
+  const guestName = getGuestName(
+    typeof window !== 'undefined' ? window.location.search : ''
+  );
+
+  const handleOpenCurtain = () => {
+    setIsCurtainOpen(true);
+    startAudio();
+  };
+
+  const handleReplayCurtain = () => {
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.getElementById('hero')?.scrollIntoView?.({ behavior: 'smooth' });
+    setIsCurtainOpen(false);
+  };
+
+  const handleScrollToInvitation = () => {
+    document
+      .getElementById('invitation')
+      ?.scrollIntoView?.({ behavior: 'smooth' });
+  };
+
   return (
     <main className="phone-shell">
-      <section
-        style={{
-          minHeight: '100dvh',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '2rem 1.5rem',
-          textAlign: 'center',
-          gap: '0.75rem',
-        }}
-      >
-        <p
-          className="font-serif-gu"
-          style={{
-            margin: 0,
-            fontSize: '0.95rem',
-            color: 'var(--maroon-ink)',
-            letterSpacing: '0.04em',
-          }}
-        >
-          || શ્રી ગણેશાય નમઃ ||
-        </p>
-        <h1
-          className="font-serif-gu"
-          style={{
-            margin: 0,
-            fontSize: '2rem',
-            fontWeight: 700,
-            color: 'var(--olive-ink)',
-            lineHeight: 1.35,
-          }}
-        >
-          <span>ચિ. દૃષ્ટિ</span>
-          <span
-            style={{
-              display: 'block',
-              fontSize: '1.25rem',
-              color: 'var(--gold-antique)',
-              margin: '0.25rem 0',
-            }}
-          >
-            &amp;
-          </span>
-          <span>ચિ. ધ્રુવિન</span>
-        </h1>
-        <p
-          style={{
-            margin: 0,
-            fontSize: '0.95rem',
-            color: 'var(--plum-satin)',
-          }}
-        >
-          તા. ૦૨-૦૨-૨૦૨૭ • વ્યારા
-        </p>
-      </section>
+      <CurtainReveal isOpen={isCurtainOpen} onOpen={handleOpenCurtain} />
+
+      <HeroSection
+        onReplayCurtain={handleReplayCurtain}
+        onScrollToInvitation={handleScrollToInvitation}
+      />
+
+      <InvitationCard guestName={guestName} />
+
+      <SaveTheDate />
+
+      <EventsSection />
+
+      <FamilyAndVenue guestName={guestName} />
+
+      <FloatingControls
+        isPlaying={isPlaying}
+        onToggleAudio={toggleAudio}
+        onOpenLinkHelper={() => setIsLinkModalOpen(true)}
+        sections={KANKOTRI_DATA.sections}
+      />
+
+      <GuestLinkModal
+        isOpen={isLinkModalOpen}
+        onClose={() => setIsLinkModalOpen(false)}
+      />
     </main>
   );
 }
