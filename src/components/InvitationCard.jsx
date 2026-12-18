@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { KANKOTRI_DATA } from '../data/kankotriData';
 import { sanitizeGuestName } from '../utils/guestPersonalization';
+import { assetUrl } from '../utils/assetUrl';
 import './InvitationCard.css';
 
 function CornerFloralAccent({ className }) {
@@ -78,7 +79,7 @@ export default function InvitationCard({ guestName = '' }) {
               exit={coverExit}
             >
               <img
-                src="/assets/generated/card-floral-cover.png"
+                src={assetUrl('assets/generated/card-floral-cover.png')}
                 alt="કંકોત્રી ફૂલોનું આવરણ"
                 className="invitation-cover__art"
               />
@@ -103,7 +104,7 @@ export default function InvitationCard({ guestName = '' }) {
               >
                 <span className="invitation-seal-btn__crest-ring">
                   <img
-                    src="/assets/pdf/crest-monogram.png"
+                    src={assetUrl('assets/pdf/crest-monogram.png')}
                     alt="શુભ વિવાહ મોનોગ્રામ"
                     className="invitation-cover__crest"
                   />

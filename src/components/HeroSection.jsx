@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { KANKOTRI_DATA } from '../data/kankotriData';
+import { assetUrl } from '../utils/assetUrl';
 import './HeroSection.css';
 
 const PETAL_SPECS = [
@@ -22,7 +23,7 @@ export default function HeroSection({ onReplayCurtain, onScrollToInvitation }) {
   return (
     <section id="hero" className="hero-section" aria-label={KANKOTRI_DATA.title}>
       <img
-        src="/assets/generated/hero-mandap-couple.png"
+        src={assetUrl('assets/generated/hero-mandap-couple.png')}
         alt="દૃષ્ટિ અને ધ્રુવિન મંડપ"
         className="hero-section__backdrop"
       />
@@ -83,7 +84,7 @@ export default function HeroSection({ onReplayCurtain, onScrollToInvitation }) {
         </div>
 
         <img
-          src="/assets/pdf/ganesha-emblem.png"
+          src={assetUrl('assets/pdf/ganesha-emblem.png')}
           alt="શ્રી ગણેશ"
           className="hero-ganesha-emblem"
         />

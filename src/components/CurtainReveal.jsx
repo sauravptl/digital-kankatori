@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { KANKOTRI_DATA } from '../data/kankotriData';
+import { assetUrl } from '../utils/assetUrl';
 import './CurtainReveal.css';
 
 function RibbonBowSvg() {
@@ -236,6 +237,9 @@ export default function CurtainReveal({ isOpen = false, onOpen }) {
             <motion.div
               className="curtain-panel curtain-panel--left"
               aria-hidden="true"
+              style={{
+                backgroundImage: `url("${assetUrl('assets/generated/curtain-silk-floral.png')}")`,
+              }}
               initial={{ x: 0 }}
               exit={{ x: '-102%' }}
               transition={curtainTransition}
@@ -246,6 +250,9 @@ export default function CurtainReveal({ isOpen = false, onOpen }) {
             <motion.div
               className="curtain-panel curtain-panel--right"
               aria-hidden="true"
+              style={{
+                backgroundImage: `url("${assetUrl('assets/generated/curtain-silk-floral.png')}")`,
+              }}
               initial={{ x: 0 }}
               exit={{ x: '102%' }}
               transition={curtainTransition}
@@ -260,7 +267,7 @@ export default function CurtainReveal({ isOpen = false, onOpen }) {
               transition={fadeTransition}
             >
               <img
-                src="/assets/pdf/crest-monogram.png"
+                src={assetUrl('assets/pdf/crest-monogram.png')}
                 alt="શુભ વિવાહ મોનોગ્રામ"
                 className="curtain-crest"
               />

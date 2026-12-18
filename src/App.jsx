@@ -10,8 +10,9 @@ import SaveTheDate from './components/SaveTheDate';
 import { KANKOTRI_DATA } from './data/kankotriData';
 import { useAudioPlayer } from './hooks/useAudioPlayer';
 import { getGuestName } from './utils/guestPersonalization';
+import { assetUrl } from './utils/assetUrl';
 
-const WEDDING_AUDIO_SRC = '/assets/audio/wedding-theme.mp3';
+const WEDDING_AUDIO_SRC = assetUrl('assets/audio/wedding-theme.mp3');
 
 function scrollToTop(behavior) {
   if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {

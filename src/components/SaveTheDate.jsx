@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { KANKOTRI_DATA } from '../data/kankotriData';
 import { downloadWeddingIcs } from '../utils/calendarIcs';
+import { assetUrl } from '../utils/assetUrl';
 import './SaveTheDate.css';
 
 const HEART_HOP_SEQUENCE = [1, 6, 13, 19, 23, 27, 15, 2];
@@ -97,7 +98,7 @@ export default function SaveTheDate() {
 
       <div className="save-date-floral-banner" aria-hidden="true">
         <img
-          src="/assets/generated/card-floral-cover.png"
+          src={assetUrl('assets/generated/card-floral-cover.png')}
           alt=""
           className="save-date-floral-banner__img"
         />
@@ -106,7 +107,7 @@ export default function SaveTheDate() {
       <div className="save-date-arch">
         <div className="save-date-seal">
           <img
-            src="/assets/pdf/crest-monogram.png"
+            src={assetUrl('assets/pdf/crest-monogram.png')}
             alt="શુભ વિવાહ મોનોગ્રામ"
             className="save-date-crest"
           />

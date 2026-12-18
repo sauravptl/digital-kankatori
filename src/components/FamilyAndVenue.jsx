@@ -1,5 +1,6 @@
 import { KANKOTRI_DATA } from '../data/kankotriData';
 import { buildWhatsAppRsvpUrl } from '../utils/whatsappRsvp';
+import { assetUrl } from '../utils/assetUrl';
 import './FamilyAndVenue.css';
 
 function MapPinIcon() {
@@ -74,7 +75,7 @@ export default function FamilyAndVenue({ guestName = '' }) {
         <div className="family-card__inner">
           <div className="swing-frame">
             <img
-              src="/assets/pdf/couple-swing.png"
+              src={assetUrl('assets/pdf/couple-swing.png')}
               alt="દૃષ્ટિ અને ધ્રુવિન હિંચકા પર"
               className="swing-frame__img"
             />
@@ -183,7 +184,7 @@ export default function FamilyAndVenue({ guestName = '' }) {
 
       <footer className="venue-footer-signoff">
         <img
-          src="/assets/pdf/crest-monogram.png"
+          src={assetUrl('assets/pdf/crest-monogram.png')}
           alt="શુભ વિવાહ મોનોગ્રામ"
           className="venue-footer-crest"
         />
