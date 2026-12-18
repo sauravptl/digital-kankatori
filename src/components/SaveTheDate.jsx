@@ -5,7 +5,7 @@ import { downloadWeddingIcs } from '../utils/calendarIcs';
 import './SaveTheDate.css';
 
 const HEART_HOP_SEQUENCE = [1, 6, 13, 19, 23, 27, 15, 2];
-const HEART_HOP_INTERVAL_MS = 210;
+const HEART_HOP_INTERVAL_MS = 560;
 
 const HEART_PATH =
   'M28 45 C14 35, 6 25, 7 16 C8 8, 17 5, 24 11 C26 13, 27.5 15, 28 16.5 C28.5 15, 30 13, 32 11 C39 5, 48 8, 49 16 C50 25, 42 35, 28 45 Z';
@@ -28,7 +28,7 @@ function WeddingHeartOverlay({ animateDraw, isWeddingHeart = true }) {
           strokeLinejoin="round"
           initial={{ pathLength: 0, opacity: 0.25 }}
           animate={{ pathLength: [0, 1.05, 1], opacity: 1 }}
-          transition={{ duration: 0.95, ease: 'easeInOut' }}
+          transition={{ duration: 1.55, ease: 'easeInOut' }}
         />
       ) : (
         <path
@@ -149,9 +149,9 @@ export default function SaveTheDate() {
                     {showHopHeartHere ? (
                       <motion.div
                         className="save-date-hop-wrap"
-                        initial={{ scale: 0.72, opacity: 0.6 }}
+                        initial={{ scale: 0.68, opacity: 0.35 }}
                         animate={{ scale: 1, opacity: 0.92 }}
-                        transition={{ duration: 0.14 }}
+                        transition={{ duration: 0.36, ease: 'easeOut' }}
                       >
                         <WeddingHeartOverlay
                           animateDraw={false}

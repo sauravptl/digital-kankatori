@@ -8,8 +8,8 @@ function CornerFloralAccent({ className }) {
   return (
     <svg
       className={className}
-      width="68"
-      height="68"
+      width="56"
+      height="56"
       viewBox="0 0 68 68"
       fill="none"
       aria-hidden="true"
@@ -32,7 +32,7 @@ function CornerFloralAccent({ className }) {
 
 /**
  * Interactive unsealing invitation card matching the video's satin-wrapped lavender floral cover
- * that opens into a blush-cream parchment folio with Gujarati copy.
+ * that opens into a compact, two-column blush-cream parchment folio without jumping taller.
  */
 export default function InvitationCard({ guestName = '' }) {
   const [isUnsealed, setIsUnsealed] = useState(false);
@@ -157,39 +157,39 @@ export default function InvitationCard({ guestName = '' }) {
                 ))}
               </blockquote>
 
-              <div className="invitation-prose">
-                <p className="invitation-prose__text">
-                  {KANKOTRI_DATA.invitation.brideIntro}
-                </p>
-                <p className="invitation-prose__text">
-                  {KANKOTRI_DATA.invitation.brideParents}
-                </p>
+              <p className="invitation-prose__intro">
+                {KANKOTRI_DATA.invitation.brideIntro}
+              </p>
 
-                <p className="invitation-couple-line">
-                  <span className="invitation-couple-name">
+              <div className="invitation-couple-grid">
+                <div className="invitation-couple-col">
+                  <p className="invitation-couple-name">
                     {KANKOTRI_DATA.couple.bride}
-                  </span>{' '}
-                  <span className="invitation-couple-connector">
-                    {KANKOTRI_DATA.couple.connector}
-                  </span>
-                </p>
+                  </p>
+                  <p className="invitation-prose__parents">
+                    {KANKOTRI_DATA.invitation.brideParents}
+                  </p>
+                </div>
 
-                <p className="invitation-prose__text">
-                  {KANKOTRI_DATA.invitation.groomParents}
-                </p>
+                <span className="invitation-couple-connector" aria-label={KANKOTRI_DATA.couple.connector}>
+                  &amp;
+                </span>
 
-                <p className="invitation-couple-line">
-                  <span className="invitation-couple-name">
+                <div className="invitation-couple-col">
+                  <p className="invitation-couple-name">
                     {KANKOTRI_DATA.couple.groom}
-                  </span>
-                </p>
-
-                <div className="invitation-divider" aria-hidden="true" />
-
-                <p className="invitation-muhurat">
-                  {KANKOTRI_DATA.invitation.muhuratParagraph}
-                </p>
+                  </p>
+                  <p className="invitation-prose__parents">
+                    {KANKOTRI_DATA.invitation.groomParents}
+                  </p>
+                </div>
               </div>
+
+              <div className="invitation-divider" aria-hidden="true" />
+
+              <p className="invitation-muhurat">
+                {KANKOTRI_DATA.invitation.muhuratParagraph}
+              </p>
             </div>
           </motion.article>
         ) : null}
