@@ -27,7 +27,7 @@ describe('CurtainReveal', () => {
     render(<CurtainReveal isOpen={false} onOpen={vi.fn()} />);
 
     expect(screen.getByText('Wedding Invitation')).toBeInTheDocument();
-    expect(screen.getByText('Drashti')).toBeInTheDocument();
+    expect(screen.getByText('Drasti')).toBeInTheDocument();
     expect(screen.getByText('Dhruvin')).toBeInTheDocument();
     expect(screen.getByText('Pull the pearl')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Skip' })).toBeInTheDocument();
@@ -124,7 +124,7 @@ describe('HeroSection', () => {
     expect(section).toBeInTheDocument();
 
     expect(screen.getByText('|| Shree Ganeshay Namah ||')).toBeInTheDocument();
-    expect(screen.getByText('Drashti')).toBeInTheDocument();
+    expect(screen.getByText('Drasti')).toBeInTheDocument();
     expect(screen.getByText('Dhruvin')).toBeInTheDocument();
     expect(screen.getByText('February 2, 2027 • Vyara')).toBeInTheDocument();
 
@@ -132,7 +132,7 @@ describe('HeroSection', () => {
       'src',
       '/assets/pdf/ganesha-emblem.png'
     );
-    expect(screen.getByAltText('Drashti and Dhruvin wedding mandap')).toHaveAttribute(
+    expect(screen.getByAltText('Drasti and Dhruvin wedding mandap')).toHaveAttribute(
       'src',
       '/assets/generated/hero-mandap-couple.png'
     );

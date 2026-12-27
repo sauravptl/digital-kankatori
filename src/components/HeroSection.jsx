@@ -24,7 +24,7 @@ export default function HeroSection({ onReplayCurtain, onScrollToInvitation }) {
     <section id="hero" className="hero-section" aria-label={KANKOTRI_DATA.title}>
       <img
         src={assetUrl('assets/generated/hero-mandap-couple.png')}
-        alt="Drashti and Dhruvin wedding mandap"
+        alt="Drasti and Dhruvin wedding mandap"
         className="hero-section__backdrop"
       />
       <div className="hero-section__scrim" aria-hidden="true" />

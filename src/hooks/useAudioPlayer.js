@@ -3,9 +3,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 const DEFAULT_VOLUME = 0.45;
 
 /**
- * Manage looping background audio playback with safe autoplay-rejection handling.
+ * Manage looping background audio playback with Media Session metadata and safe autoplay handling.
  */
-export function useAudioPlayer(src) {
+export function useAudioPlayer(src, metadata) {
   const audioRef = useRef(null);
   const isPlayingRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -27,12 +27,30 @@ export function useAudioPlayer(src) {
     audio.volume = DEFAULT_VOLUME;
     audioRef.current = audio;
 
+    if (
+      metadata &&
+      typeof navigator !== 'undefined' &&
+      'mediaSession' in navigator &&
+      typeof MediaMetadata !== 'undefined'
+    ) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: metadata.title ?? '',
+          artist: metadata.artist ?? '',
+          album: metadata.album ?? '',
+          artwork: metadata.artwork ?? [],
+        });
+      } catch {
+        // Ignore MediaMetadata errors in unsupported browsers/environments.
+      }
+    }
+
     return () => {
       audio.pause();
       audioRef.current = null;
       updatePlayingState(false);
     };
-  }, [src, updatePlayingState]);
+  }, [src, metadata, updatePlayingState]);
 
   const startAudio = useCallback(async () => {
     const audio = audioRef.current;

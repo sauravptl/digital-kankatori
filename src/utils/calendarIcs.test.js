@@ -17,7 +17,7 @@ describe('generateWeddingIcs', () => {
   test('includes English couple names and Vyara venue with escaped commas and newlines', () => {
     const ics = generateWeddingIcs();
 
-    expect(ics).toContain('Drashti');
+    expect(ics).toContain('Drasti');
     expect(ics).toContain('Dhruvin');
     expect(ics).toContain('Shree Tathastu Residency\\,');
     expect(ics).toMatch(/DESCRIPTION:.*\\n/);
@@ -32,7 +32,7 @@ describe('downloadWeddingIcs', () => {
     vi.restoreAllMocks();
   });
 
-  test('triggers download of Drashti-Dhruvin-Wedding.ics via object URL and defers revokeObjectURL by 1000ms', () => {
+  test('triggers download of Drasti-Dhruvin-Wedding.ics via object URL and defers revokeObjectURL by 1000ms', () => {
     vi.useFakeTimers();
     const createObjectURL = vi.fn(() => 'blob:mock-ics-url');
     const revokeObjectURL = vi.fn();
@@ -54,7 +54,7 @@ describe('downloadWeddingIcs', () => {
     const blobArg = createObjectURL.mock.calls[0][0];
     expect(blobArg).toBeInstanceOf(Blob);
     expect(anchor.href).toBe('blob:mock-ics-url');
-    expect(anchor.download).toBe('Drashti-Dhruvin-Wedding.ics');
+    expect(anchor.download).toBe('Drasti-Dhruvin-Wedding.ics');
     expect(clickSpy).toHaveBeenCalledTimes(1);
     expect(anchor.remove).toHaveBeenCalledTimes(1);
     expect(revokeObjectURL).not.toHaveBeenCalled();

@@ -1,6 +1,6 @@
 import { KANKOTRI_DATA } from '../data/kankotriData';
 
-const ICS_FILENAME = 'Drashti-Dhruvin-Wedding.ics';
+const ICS_FILENAME = 'Drasti-Dhruvin-Wedding.ics';
 
 function escapeIcsText(value) {
   return String(value)
@@ -27,11 +27,11 @@ export function generateWeddingIcs() {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Digital Kankotri//Drashti & Dhruvin Wedding//EN',
+    'PRODID:-//Digital Kankotri//Drasti & Dhruvin Wedding//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    'UID:drashti-dhruvin-wedding-20270202@digital-kankotri',
+    'UID:drasti-dhruvin-wedding-20270202@digital-kankotri',
     'DTSTAMP:20270202T124500Z',
     'DTSTART:20270202T124500Z',
     'DTEND:20270202T163000Z',
@@ -46,7 +46,7 @@ export function generateWeddingIcs() {
 }
 
 /**
- * Trigger browser download of Drashti-Dhruvin-Wedding.ics.
+ * Trigger browser download of Drasti-Dhruvin-Wedding.ics.
  */
 export function downloadWeddingIcs() {
   if (typeof document === 'undefined' || typeof URL?.createObjectURL !== 'function') {

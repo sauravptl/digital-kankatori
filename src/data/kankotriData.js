@@ -24,7 +24,7 @@ export const KANKOTRI_DATA = {
     sachidanand: '|| Jai Sachidanand ||',
   },
   couple: {
-    bride: 'Drashti',
+    bride: 'Drasti',
     groom: 'Dhruvin',
     connector: 'are getting married',
     weddingDate: 'Tuesday, February 2, 2027',

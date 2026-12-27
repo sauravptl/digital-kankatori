@@ -7,7 +7,7 @@ describe('buildWhatsAppRsvpUrl', () => {
 
     expect(url.startsWith('https://wa.me/919979986637?text=')).toBe(true);
     const decodedText = decodeURIComponent(url.split('?text=')[1]);
-    expect(decodedText).toContain('Drashti');
+    expect(decodedText).toContain('Drasti');
     expect(decodedText).toContain('Dhruvin');
     expect(decodedText).toContain('Rameshbhai');
   });
@@ -24,7 +24,7 @@ describe('buildWhatsAppRsvpUrl', () => {
 
     expect(decodedWithout).not.toContain('undefined');
     expect(decodedEmpty).not.toContain('undefined');
-    expect(decodedWithout).toContain('Drashti');
+    expect(decodedWithout).toContain('Drasti');
     expect(decodedWithout).toContain('Dhruvin');
   });
 

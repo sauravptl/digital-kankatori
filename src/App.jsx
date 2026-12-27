@@ -13,6 +13,18 @@ import { getGuestName } from './utils/guestPersonalization';
 import { assetUrl } from './utils/assetUrl';
 
 const WEDDING_AUDIO_SRC = assetUrl('assets/audio/wedding-theme.mp3');
+const WEDDING_AUDIO_METADATA = {
+  title: `${KANKOTRI_DATA.couple.bride} & ${KANKOTRI_DATA.couple.groom} — Wedding Theme`,
+  artist: `${KANKOTRI_DATA.couple.bride} & ${KANKOTRI_DATA.couple.groom}`,
+  album: 'Wedding Invitation • Feb 2, 2027',
+  artwork: [
+    {
+      src: assetUrl('assets/pdf/crest-monogram.png'),
+      sizes: '512x512',
+      type: 'image/png',
+    },
+  ],
+};
 
 function scrollToTop(behavior) {
   if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
@@ -27,7 +39,10 @@ function scrollToTop(behavior) {
 export default function App() {
   const [isCurtainOpen, setIsCurtainOpen] = useState(false);
   const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
-  const { isPlaying, toggleAudio, startAudio } = useAudioPlayer(WEDDING_AUDIO_SRC);
+  const { isPlaying, toggleAudio, startAudio } = useAudioPlayer(
+    WEDDING_AUDIO_SRC,
+    WEDDING_AUDIO_METADATA
+  );
 
   useEffect(() => {
     if (typeof document === 'undefined' || isCurtainOpen) {

@@ -122,4 +122,36 @@ describe('useAudioPlayer', () => {
 
     expect(mockAudio.pause).toHaveBeenCalledTimes(1);
   });
+
+  test('sets navigator.mediaSession.metadata when metadata and MediaMetadata are available', () => {
+    const originalMediaSession = navigator.mediaSession;
+    const originalMediaMetadata = globalThis.MediaMetadata;
+
+    const mockMediaSession = { metadata: null };
+    Object.defineProperty(navigator, 'mediaSession', {
+      value: mockMediaSession,
+      configurable: true,
+    });
+    globalThis.MediaMetadata = vi.fn((init) => ({ ...init }));
+
+    try {
+      const metadata = {
+        title: 'Drasti & Dhruvin — Wedding Theme',
+        artist: 'Drasti & Dhruvin',
+        album: 'Wedding Invitation',
+        artwork: [{ src: '/crest.png', sizes: '512x512', type: 'image/png' }],
+      };
+
+      renderHook(() => useAudioPlayer('/audio/theme.mp3', metadata));
+
+      expect(globalThis.MediaMetadata).toHaveBeenCalledWith(metadata);
+      expect(mockMediaSession.metadata).toEqual(metadata);
+    } finally {
+      Object.defineProperty(navigator, 'mediaSession', {
+        value: originalMediaSession,
+        configurable: true,
+      });
+      globalThis.MediaMetadata = originalMediaMetadata;
+    }
+  });
 });
