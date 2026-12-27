@@ -14,20 +14,20 @@ function escapeIcsText(value) {
  * Generate an RFC 5545 .ics calendar payload for the 02-02-2027 Vyara wedding (18:15-22:00 IST).
  */
 export function generateWeddingIcs() {
-  const summary = `${KANKOTRI_DATA.title} - ${KANKOTRI_DATA.couple.bride} અને ${KANKOTRI_DATA.couple.groom}`;
+  const summary = `${KANKOTRI_DATA.couple.bride} & ${KANKOTRI_DATA.couple.groom} — Wedding`;
   const location = KANKOTRI_DATA.venue.full;
   const description = [
-    `${KANKOTRI_DATA.couple.bride} અને ${KANKOTRI_DATA.couple.groom} ના શુભ લગ્ન`,
-    'હસ્ત મેળાપ: સાંજે ૦૬:૧૫ કલાકે',
-    'ભોજન સમારંભ: સાંજે ૦૭:૧૫ કલાકે',
+    `Wedding of ${KANKOTRI_DATA.couple.bride} & ${KANKOTRI_DATA.couple.groom}`,
+    'Hast Melap: 6:15 PM',
+    'Wedding Dinner: 7:15 PM',
     `${KANKOTRI_DATA.family.nimantrakTitle} ${KANKOTRI_DATA.family.nimantrak}`,
-    `મો. ${KANKOTRI_DATA.phones.join(', ')}`,
+    `Contact: ${KANKOTRI_DATA.phones.join(', ')}`,
   ].join('\n');
 
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Digital Kankotri//Drashti & Dhruvin Wedding//GU',
+    'PRODID:-//Digital Kankotri//Drashti & Dhruvin Wedding//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',

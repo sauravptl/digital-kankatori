@@ -12,7 +12,6 @@
   gap: 1.35rem;
 }
 
-.family-card,
 .venue-card {
   background-color: var(--parchment);
   border: 1.5px solid var(--gold-antique);
@@ -23,7 +22,6 @@
     0 4px 12px rgba(200, 162, 82, 0.18);
 }
 
-.family-card__inner,
 .venue-card__inner {
   border: 1px solid rgba(200, 162, 82, 0.65);
   border-radius: 1rem;
@@ -32,100 +30,6 @@
     radial-gradient(circle at top center, rgba(231, 207, 139, 0.14), transparent 52%),
     var(--parchment);
   text-align: center;
-}
-
-.swing-frame {
-  position: relative;
-  margin: -0.2rem -0.15rem 1.15rem;
-  border-radius: 0.9rem;
-  overflow: hidden;
-  background-color: var(--parchment);
-}
-
-.swing-frame__img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 320px;
-  object-fit: contain;
-  object-position: center;
-}
-
-.swing-frame__fade {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(250, 245, 239, 0) 82%,
-    rgba(250, 245, 239, 0.55) 93%,
-    var(--parchment) 100%
-  );
-}
-
-.family-groups {
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-}
-
-.family-group {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.family-group__title {
-  margin: 0 0 0.15rem;
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--plum-satin);
-  letter-spacing: 0.03em;
-}
-
-.family-group__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.family-group__item {
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--maroon-ink);
-}
-
-.family-group__single {
-  margin: 0;
-  font-size: 0.94rem;
-  font-weight: 600;
-  line-height: 1.55;
-  color: var(--maroon-ink);
-}
-
-.family-divider {
-  width: 68%;
-  height: 1px;
-  margin: 0.15rem auto;
-  background: linear-gradient(90deg, transparent, var(--gold-antique), transparent);
-}
-
-.family-split {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem;
-  margin-top: 0.15rem;
-}
-
-@media (max-width: 360px) {
-  .family-split {
-    grid-template-columns: 1fr;
-  }
 }
 
 .venue-block {

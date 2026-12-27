@@ -58,20 +58,20 @@ describe('App', () => {
     vi.clearAllMocks();
   });
 
-  test('opens curtain on આગળ વધો, starts audio, personalizes ?to=રમેશભાઈ, unseals invitation, and renders all sections', async () => {
+  test('opens curtain on Skip, starts audio, personalizes ?to=Rameshbhai, unseals invitation, and renders all sections without family card', async () => {
     mockUseReducedMotion.mockReturnValue(true);
-    window.history.replaceState({}, '', '/?to=%E0%AA%B0%E0%AA%AE%E0%AB%87%E0%AA%B6%E0%AA%AD%E0%AA%BE%E0%AA%88');
+    window.history.replaceState({}, '', '/?to=Rameshbhai');
 
     const user = userEvent.setup();
     render(<App />);
 
     // Curtain starts closed
-    expect(screen.getByRole('dialog', { name: 'શુભ વિવાહ પડદો' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Wedding invitation curtain' })).toBeInTheDocument();
 
     // Skip curtain and verify audio starts inside user gesture
-    await user.click(screen.getByRole('button', { name: 'આગળ વધો' }));
+    await user.click(screen.getByRole('button', { name: 'Skip' }));
     await waitFor(() => {
-      expect(screen.queryByRole('dialog', { name: 'શુભ વિવાહ પડદો' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('dialog', { name: 'Wedding invitation curtain' })).not.toBeInTheDocument();
     });
     expect(mockAudioPlay).toHaveBeenCalledTimes(1);
 
@@ -80,18 +80,21 @@ describe('App', () => {
       expect(document.getElementById(id)).toBeInTheDocument();
     }
 
-    // Unseal invitation card and verify personalized greeting
-    await user.click(screen.getByRole('button', { name: 'ખોલવા માટે ટૅપ કરો' }));
-    expect(screen.getByText('સ્નેહી સ્વજનશ્રી, રમેશભાઈ')).toBeInTheDocument();
+    // Removed family card is not rendered
+    expect(document.querySelector('.family-card')).not.toBeInTheDocument();
 
-    // Verify Save-the-Date, Events, and Family/Venue content are reachable
-    expect(screen.getByText('ફેબ્રુઆરી ૨૦૨૭')).toBeInTheDocument();
-    expect(screen.getByText('ગણેશ સ્થાપના / મંડપ મુહુર્ત')).toBeInTheDocument();
-    expect(screen.getByText('હલ્દી')).toBeInTheDocument();
-    expect(screen.getByText('શ્રી તથાસ્તુ રેસિડેન્સી')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'વોટ્સએપ શુભેચ્છા / RSVP' })).toHaveAttribute(
+    // Unseal invitation card and verify personalized greeting
+    await user.click(screen.getByRole('button', { name: 'Tap to Open' }));
+    expect(screen.getByText('Dear Rameshbhai,')).toBeInTheDocument();
+
+    // Verify Save-the-Date, Events, and Venue content are reachable
+    expect(screen.getByText('February 2027')).toBeInTheDocument();
+    expect(screen.getByText('Ganesh Sthapana & Mandap Muhurat')).toBeInTheDocument();
+    expect(screen.getByText('Haldi')).toBeInTheDocument();
+    expect(screen.getByText('Shree Tathastu Residency')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'WhatsApp Blessings / RSVP' })).toHaveAttribute(
       'href',
-      expect.stringContaining(encodeURIComponent('રમેશભાઈ'))
+      expect.stringContaining('Rameshbhai')
     );
   });
 
@@ -100,17 +103,17 @@ describe('App', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: 'આગળ વધો' }));
+    await user.click(screen.getByRole('button', { name: 'Skip' }));
     await waitFor(() => {
-      expect(screen.queryByRole('dialog', { name: 'શુભ વિવાહ પડદો' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('dialog', { name: 'Wedding invitation curtain' })).not.toBeInTheDocument();
     });
 
     // Hero CTA scrolls smoothly to #invitation
-    await user.click(screen.getByRole('button', { name: 'અમારું નિમંત્રણ' }));
+    await user.click(screen.getByRole('button', { name: 'Our Invitation' }));
     expect(Element.prototype.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth' });
 
     // Audio toggle pauses and resumes audio
-    const audioBtn = screen.getByRole('button', { name: 'સંગીત ચાલુ/બંધ કરો' });
+    const audioBtn = screen.getByRole('button', { name: 'Toggle music' });
     await waitFor(() => {
       expect(audioBtn).toHaveAttribute('aria-pressed', 'true');
     });
@@ -119,15 +122,15 @@ describe('App', () => {
     expect(audioBtn).toHaveAttribute('aria-pressed', 'false');
 
     // Open menu drawer and launch GuestLinkModal
-    await user.click(screen.getByRole('button', { name: 'મેનૂ' }));
-    await user.click(screen.getByRole('button', { name: 'મહેમાન લિંક બનાવો' }));
-    expect(screen.getByRole('dialog', { name: 'મહેમાન લિંક બનાવો' })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'બંધ કરો' }));
-    expect(screen.queryByRole('dialog', { name: 'મહેમાન લિંક બનાવો' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Menu' }));
+    await user.click(screen.getByRole('button', { name: 'Create Guest Link' }));
+    expect(screen.getByRole('dialog', { name: 'Create Guest Link' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog', { name: 'Create Guest Link' })).not.toBeInTheDocument();
 
     // Replay curtain brings back the curtain overlay
-    await user.click(screen.getByRole('button', { name: 'ફરી જુઓ' }));
-    expect(screen.getByRole('dialog', { name: 'શુભ વિવાહ પડદો' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Replay' }));
+    expect(screen.getByRole('dialog', { name: 'Wedding invitation curtain' })).toBeInTheDocument();
   });
 
   test('locks body overflow while curtain is closed, restores it and resets scroll on open, and cleans up on unmount', async () => {
@@ -141,15 +144,15 @@ describe('App', () => {
     expect(document.body.style.overflow).toBe('hidden');
 
     // Opening curtain restores previous overflow and resets scroll to top
-    await user.click(screen.getByRole('button', { name: 'આગળ વધો' }));
+    await user.click(screen.getByRole('button', { name: 'Skip' }));
     await waitFor(() => {
-      expect(screen.queryByRole('dialog', { name: 'શુભ વિવાહ પડદો' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('dialog', { name: 'Wedding invitation curtain' })).not.toBeInTheDocument();
     });
     expect(document.body.style.overflow).toBe('auto');
     expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'auto' });
 
     // Replaying curtain re-locks overflow, and unmounting while closed restores it
-    await user.click(screen.getByRole('button', { name: 'ફરી જુઓ' }));
+    await user.click(screen.getByRole('button', { name: 'Replay' }));
     expect(document.body.style.overflow).toBe('hidden');
 
     unmount();

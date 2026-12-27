@@ -19,14 +19,14 @@ describe('FloatingControls', () => {
       />
     );
 
-    const musicButton = screen.getByRole('button', { name: 'સંગીત ચાલુ/બંધ કરો' });
+    const musicButton = screen.getByRole('button', { name: 'Toggle music' });
     expect(musicButton).toHaveAttribute('aria-pressed', 'true');
 
     await user.click(musicButton);
     expect(onToggleAudio).toHaveBeenCalledTimes(1);
   });
 
-  test('reveals Gujarati section navigation links and guest link button when menu drawer is opened', async () => {
+  test('reveals English section navigation links and guest link button when menu drawer is opened', async () => {
     const user = userEvent.setup();
     const onOpenLinkHelper = vi.fn();
 
@@ -39,32 +39,32 @@ describe('FloatingControls', () => {
       />
     );
 
-    expect(screen.queryByText('અમારું નિમંત્રણ')).not.toBeInTheDocument();
+    expect(screen.queryByText('Our Invitation')).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'મેનૂ' }));
+    await user.click(screen.getByRole('button', { name: 'Menu' }));
 
-    expect(screen.getByRole('link', { name: 'અમારું નિમંત્રણ' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Our Invitation' })).toHaveAttribute(
       'href',
       '#invitation'
     );
-    expect(screen.getByRole('link', { name: 'તારીખ સાચવો' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Save the Date' })).toHaveAttribute(
       'href',
       '#save-the-date'
     );
-    expect(screen.getByRole('link', { name: 'માંગલિક પ્રસંગો' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Wedding Ceremonies' })).toHaveAttribute(
       'href',
       '#events'
     );
-    expect(screen.getByRole('link', { name: 'શુભ સ્થળ' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Venue & RSVP' })).toHaveAttribute(
       'href',
       '#venue'
     );
 
-    const guestLinkButton = screen.getByRole('button', { name: 'મહેમાન લિંક બનાવો' });
+    const guestLinkButton = screen.getByRole('button', { name: 'Create Guest Link' });
     await user.click(guestLinkButton);
 
     expect(onOpenLinkHelper).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole('link', { name: 'અમારું નિમંત્રણ' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Our Invitation' })).not.toBeInTheDocument();
   });
 
   test('closes drawer when a section link is clicked', async () => {
@@ -79,10 +79,10 @@ describe('FloatingControls', () => {
       />
     );
 
-    await user.click(screen.getByRole('button', { name: 'મેનૂ' }));
-    await user.click(screen.getByRole('link', { name: 'શુભ સ્થળ' }));
+    await user.click(screen.getByRole('button', { name: 'Menu' }));
+    await user.click(screen.getByRole('link', { name: 'Venue & RSVP' }));
 
-    expect(screen.queryByRole('link', { name: 'શુભ સ્થળ' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Venue & RSVP' })).not.toBeInTheDocument();
   });
 });
 
@@ -96,7 +96,7 @@ describe('GuestLinkModal', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  test('builds personalized ?to= link in Gujarati, copies to clipboard, and closes on demand', async () => {
+  test('builds personalized ?to= link, copies to clipboard, and closes on demand', async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
     const writeText = vi.fn().mockResolvedValue(undefined);
@@ -107,21 +107,21 @@ describe('GuestLinkModal', () => {
 
     render(<GuestLinkModal isOpen={true} onClose={onClose} />);
 
-    expect(screen.getByRole('dialog', { name: 'મહેમાન લિંક બનાવો' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Create Guest Link' })).toBeInTheDocument();
 
-    const input = screen.getByLabelText('મહેમાનનું નામ');
-    await user.type(input, 'રમેશભાઈ');
+    const input = screen.getByLabelText('Guest Name');
+    await user.type(input, 'Rameshbhai');
 
     const expectedUrl = `${window.location.origin}${window.location.pathname}?to=${encodeURIComponent(
-      'રમેશભાઈ'
+      'Rameshbhai'
     )}`;
     expect(screen.getByText(expectedUrl)).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'લિંક કૉપી કરો' }));
+    await user.click(screen.getByRole('button', { name: 'Copy Link' }));
     expect(writeText).toHaveBeenCalledWith(expectedUrl);
-    expect(await screen.findByText('કૉપી થઈ ગઈ!')).toBeInTheDocument();
+    expect(await screen.findByText('Copied!')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'બંધ કરો' }));
+    await user.click(screen.getByRole('button', { name: 'Close' }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

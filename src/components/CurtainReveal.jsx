@@ -220,7 +220,7 @@ export default function CurtainReveal({ isOpen = false, onOpen }) {
           className="curtain-overlay"
           role="dialog"
           aria-modal="true"
-          aria-label="શુભ વિવાહ પડદો"
+          aria-label="Wedding invitation curtain"
           initial={{ opacity: 1 }}
           exit={{
             opacity: 0,
@@ -268,7 +268,7 @@ export default function CurtainReveal({ isOpen = false, onOpen }) {
             >
               <img
                 src={assetUrl('assets/pdf/crest-monogram.png')}
-                alt="શુભ વિવાહ મોનોગ્રામ"
+                alt="Wedding monogram"
                 className="curtain-crest"
               />
               <p className="curtain-kicker">{KANKOTRI_DATA.title}</p>
@@ -308,7 +308,7 @@ export default function CurtainReveal({ isOpen = false, onOpen }) {
               <motion.button
                 type="button"
                 className="curtain-bow-btn"
-                aria-label="પડદો ખોલો"
+                aria-label="Open curtain"
                 onClick={triggerOpen}
                 initial={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.72 }}
@@ -326,7 +326,7 @@ export default function CurtainReveal({ isOpen = false, onOpen }) {
                 <motion.button
                   type="button"
                   className="curtain-pearl-charm"
-                  aria-label="મોતી ખેંચો"
+                  aria-label="Pull the pearl"
                   drag="y"
                   dragConstraints={{ top: 0, bottom: 140 }}
                   dragElastic={0.16}
@@ -346,7 +346,7 @@ export default function CurtainReveal({ isOpen = false, onOpen }) {
                 exit={{ opacity: 0 }}
                 transition={fadeTransition}
               >
-                <span>મોતી ખેંચો</span>
+                <span>Pull the pearl</span>
               </motion.p>
             </div>
 
@@ -361,7 +361,7 @@ export default function CurtainReveal({ isOpen = false, onOpen }) {
                 className="curtain-skip-btn"
                 onClick={triggerOpen}
               >
-                આગળ વધો
+                Skip
               </button>
             </motion.div>
           </div>

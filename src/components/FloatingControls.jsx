@@ -83,7 +83,7 @@ function MenuIcon({ isOpen }) {
 }
 
 /**
- * Floating mobile-frame audio toggle (bottom-left) and Gujarati section drawer (bottom-right).
+ * Floating mobile-frame audio toggle (bottom-left) and section navigation drawer (bottom-right).
  */
 export default function FloatingControls({
   isPlaying = false,
@@ -108,9 +108,9 @@ export default function FloatingControls({
         <button
           type="button"
           className={`floating-pill-btn${isPlaying ? ' floating-pill-btn--active' : ''}`}
-          aria-label="સંગીત ચાલુ/બંધ કરો"
+          aria-label="Toggle music"
           aria-pressed={Boolean(isPlaying)}
-          title={isPlaying ? 'સંગીત બંધ કરો' : 'સંગીત ચાલુ કરો'}
+          title={isPlaying ? 'Mute music' : 'Play music'}
           onClick={onToggleAudio}
         >
           <MusicIcon isPlaying={isPlaying} />
@@ -119,7 +119,7 @@ export default function FloatingControls({
 
       <div className="floating-controls__slot">
         {isDrawerOpen ? (
-          <nav className="floating-drawer" aria-label="વિભાગો">
+          <nav className="floating-drawer" aria-label="Sections">
             {(sections ?? []).map((section) => (
               <a
                 key={section.id}
@@ -136,7 +136,7 @@ export default function FloatingControls({
               className="floating-drawer__action"
               onClick={handleOpenGuestHelper}
             >
-              મહેમાન લિંક બનાવો
+              Create Guest Link
             </button>
           </nav>
         ) : null}
@@ -144,9 +144,9 @@ export default function FloatingControls({
         <button
           type="button"
           className={`floating-pill-btn${isDrawerOpen ? ' floating-pill-btn--active' : ''}`}
-          aria-label="મેનૂ"
+          aria-label="Menu"
           aria-expanded={isDrawerOpen}
-          title="મેનૂ"
+          title="Menu"
           onClick={() => setIsDrawerOpen((prev) => !prev)}
         >
           <MenuIcon isOpen={isDrawerOpen} />

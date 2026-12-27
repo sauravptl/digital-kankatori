@@ -10,13 +10,13 @@ function normalizeIndianPhone(phone) {
 }
 
 /**
- * Build a WhatsApp wa.me RSVP/blessing link with encoded Gujarati message.
+ * Build a WhatsApp wa.me RSVP/blessing link with encoded English message.
  */
 export function buildWhatsAppRsvpUrl(phone, guestName = '') {
   const normalizedPhone = normalizeIndianPhone(phone);
   const cleanGuest = sanitizeGuestName(guestName);
   const senderClause = cleanGuest ? ` — ${cleanGuest}` : '';
-  const message = `જય શ્રી ગણેશ! ${KANKOTRI_DATA.couple.bride} અને ${KANKOTRI_DATA.couple.groom} ના શુભ લગ્ન (${KANKOTRI_DATA.couple.weddingDate}) માટે હાર્દિક શુભેચ્છાઓ અને અમારી હાજરીની પુષ્ટિ${senderClause}.`;
+  const message = `Jai Shree Ganesh! Warmest congratulations and blessings for ${KANKOTRI_DATA.couple.bride} & ${KANKOTRI_DATA.couple.groom}'s wedding (${KANKOTRI_DATA.couple.weddingDate}). We are delighted to confirm our presence${senderClause}.`;
 
   return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
 }

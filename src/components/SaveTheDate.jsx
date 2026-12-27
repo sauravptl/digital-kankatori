@@ -92,9 +92,9 @@ export default function SaveTheDate() {
     <section
       id="save-the-date"
       className="save-date-section"
-      aria-label="તારીખ સાચવો"
+      aria-label="Save the Date"
     >
-      <p className="save-date-kicker">તારીખ સાચવો</p>
+      <p className="save-date-kicker">Save the Date</p>
 
       <div className="save-date-floral-banner" aria-hidden="true">
         <img
@@ -108,7 +108,7 @@ export default function SaveTheDate() {
         <div className="save-date-seal">
           <img
             src={assetUrl('assets/pdf/crest-monogram.png')}
-            alt="શુભ વિવાહ મોનોગ્રામ"
+            alt="Wedding monogram"
             className="save-date-crest"
           />
         </div>
@@ -160,7 +160,7 @@ export default function SaveTheDate() {
                         />
                       </motion.div>
                     ) : null}
-                    <span className="save-date-day__num">{item.gujarati}</span>
+                    <span className="save-date-day__num">{item.label}</span>
                   </div>
                 );
               }
@@ -175,7 +175,7 @@ export default function SaveTheDate() {
                   key={item.day}
                   className="save-date-day save-date-day--wedding"
                   data-testid="wedding-day-cell"
-                  aria-label={`શુભ લગ્ન તારીખ ${item.gujarati}`}
+                  aria-label={`Wedding date February ${item.label}, 2027`}
                   viewport={{ once: true, amount: 0.25 }}
                   whileInView={{ opacity: 1 }}
                   onViewportEnter={startHeartHopSequence}
@@ -183,17 +183,17 @@ export default function SaveTheDate() {
                   {showWeddingHeart ? (
                     <WeddingHeartOverlay animateDraw={hasSettled} />
                   ) : null}
-                  <span className="save-date-day__num">{item.gujarati}</span>
+                  <span className="save-date-day__num">{item.label}</span>
                 </motion.div>
               ) : (
                 <div
                   key={item.day}
                   className="save-date-day save-date-day--wedding"
                   data-testid="wedding-day-cell"
-                  aria-label={`શુભ લગ્ન તારીખ ${item.gujarati}`}
+                  aria-label={`Wedding date February ${item.label}, 2027`}
                 >
                   <WeddingHeartOverlay animateDraw={false} />
-                  <span className="save-date-day__num">{item.gujarati}</span>
+                  <span className="save-date-day__num">{item.label}</span>
                 </div>
               );
             })}
@@ -222,7 +222,7 @@ export default function SaveTheDate() {
               <line x1="8" y1="2" x2="8" y2="6" />
               <line x1="3" y1="10" x2="21" y2="10" />
             </svg>
-            <span>કૅલેન્ડરમાં ઉમેરો</span>
+            <span>Add to Calendar</span>
           </button>
         </div>
       </div>

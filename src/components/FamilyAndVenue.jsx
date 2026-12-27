@@ -59,10 +59,10 @@ function WhatsAppIcon() {
 }
 
 /**
- * Gujarati family blessings, hosts, home address, venue directions, tap-to-call, and WhatsApp RSVP.
+ * Wedding venue details, directions, tap-to-call, WhatsApp RSVP, and residence address.
  */
 export default function FamilyAndVenue({ guestName = '' }) {
-  const { family, homeAddress, venue, phones, couple } = KANKOTRI_DATA;
+  const { homeAddress, venue, phones, couple } = KANKOTRI_DATA;
   const whatsappUrl = buildWhatsAppRsvpUrl(phones[0], guestName);
 
   return (
@@ -71,59 +71,6 @@ export default function FamilyAndVenue({ guestName = '' }) {
       className="family-venue-section"
       aria-label={venue.title}
     >
-      <div className="family-card">
-        <div className="family-card__inner">
-          <div className="swing-frame">
-            <img
-              src={assetUrl('assets/pdf/couple-swing.png')}
-              alt="દૃષ્ટિ અને ધ્રુવિન હિંચકા પર"
-              className="swing-frame__img"
-            />
-            <div className="swing-frame__fade" aria-hidden="true" />
-          </div>
-
-          <div className="family-groups">
-            <div className="family-group">
-              <h2 className="family-group__title">{family.blessingsTitle}</h2>
-              <ul className="family-group__list">
-                {family.blessings.map((name) => (
-                  <li key={name} className="family-group__item">
-                    {name}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="family-divider" aria-hidden="true" />
-
-            <div className="family-group">
-              <h2 className="family-group__title">{family.snehadhinTitle}</h2>
-              <ul className="family-group__list">
-                {family.snehadhin.map((name) => (
-                  <li key={name} className="family-group__item">
-                    {name}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="family-divider" aria-hidden="true" />
-
-            <div className="family-split">
-              <div className="family-group">
-                <h2 className="family-group__title">{family.nimantrakTitle}</h2>
-                <p className="family-group__single">{family.nimantrak}</p>
-              </div>
-
-              <div className="family-group">
-                <h2 className="family-group__title">{family.swagatotsukTitle}</h2>
-                <p className="family-group__single">{family.swagatotsuk}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div className="venue-card">
         <div className="venue-card__inner">
           <div className="venue-block">
@@ -144,10 +91,10 @@ export default function FamilyAndVenue({ guestName = '' }) {
               className="venue-btn venue-btn--maps"
             >
               <MapPinIcon />
-              <span>નકશામાં જુઓ</span>
+              <span>View on Google Maps</span>
             </a>
 
-            <div className="venue-phones" aria-label="સંપર્ક નંબર">
+            <div className="venue-phones" aria-label="Contact numbers">
               {phones.map((phone) => (
                 <a
                   key={phone}
@@ -167,12 +114,12 @@ export default function FamilyAndVenue({ guestName = '' }) {
               className="venue-btn venue-btn--whatsapp"
             >
               <WhatsAppIcon />
-              <span>વોટ્સએપ શુભેચ્છા / RSVP</span>
+              <span>WhatsApp Blessings / RSVP</span>
             </a>
           </div>
 
           <div className="venue-home-box">
-            <h3 className="venue-home-title">:: નિવાસ સ્થાન ::</h3>
+            <h3 className="venue-home-title">{homeAddress.title}</h3>
             {homeAddress.lines.map((line) => (
               <p key={line} className="venue-address-line">
                 {line}
@@ -185,7 +132,7 @@ export default function FamilyAndVenue({ guestName = '' }) {
       <footer className="venue-footer-signoff">
         <img
           src={assetUrl('assets/pdf/crest-monogram.png')}
-          alt="શુભ વિવાહ મોનોગ્રામ"
+          alt="Wedding monogram"
           className="venue-footer-crest"
         />
         <p className="venue-footer-couple">

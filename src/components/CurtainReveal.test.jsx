@@ -23,26 +23,26 @@ describe('CurtainReveal', () => {
     vi.clearAllMocks();
   });
 
-  test('renders Gujarati wedding header, couple names, drag hint, and skip button when closed', () => {
+  test('renders English wedding header, couple names, drag hint, and skip button when closed', () => {
     render(<CurtainReveal isOpen={false} onOpen={vi.fn()} />);
 
-    expect(screen.getByText('શુભ વિવાહ')).toBeInTheDocument();
-    expect(screen.getByText('ચિ. દૃષ્ટિ')).toBeInTheDocument();
-    expect(screen.getByText('ચિ. ધ્રુવિન')).toBeInTheDocument();
-    expect(screen.getByText('મોતી ખેંચો')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'આગળ વધો' })).toBeInTheDocument();
-    expect(screen.getByAltText('શુભ વિવાહ મોનોગ્રામ')).toHaveAttribute(
+    expect(screen.getByText('Wedding Invitation')).toBeInTheDocument();
+    expect(screen.getByText('Drashti')).toBeInTheDocument();
+    expect(screen.getByText('Dhruvin')).toBeInTheDocument();
+    expect(screen.getByText('Pull the pearl')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Skip' })).toBeInTheDocument();
+    expect(screen.getByAltText('Wedding monogram')).toHaveAttribute(
       'src',
       '/assets/pdf/crest-monogram.png'
     );
   });
 
-  test('invokes onOpen when આગળ વધો skip button is clicked', async () => {
+  test('invokes onOpen when Skip button is clicked', async () => {
     const user = userEvent.setup();
     const onOpen = vi.fn();
 
     render(<CurtainReveal isOpen={false} onOpen={onOpen} />);
-    await user.click(screen.getByRole('button', { name: 'આગળ વધો' }));
+    await user.click(screen.getByRole('button', { name: 'Skip' }));
 
     expect(onOpen).toHaveBeenCalledTimes(1);
   });
@@ -52,8 +52,8 @@ describe('CurtainReveal', () => {
     const onOpen = vi.fn();
 
     render(<CurtainReveal isOpen={false} onOpen={onOpen} />);
-    await user.click(screen.getByRole('button', { name: 'પડદો ખોલો' }));
-    await user.click(screen.getByRole('button', { name: 'મોતી ખેંચો' }));
+    await user.click(screen.getByRole('button', { name: 'Open curtain' }));
+    await user.click(screen.getByRole('button', { name: 'Pull the pearl' }));
 
     expect(onOpen).toHaveBeenCalledTimes(2);
   });
@@ -61,8 +61,8 @@ describe('CurtainReveal', () => {
   test('hides curtain overlay cleanly when isOpen is true', () => {
     render(<CurtainReveal isOpen={true} onOpen={vi.fn()} />);
 
-    expect(screen.queryByRole('dialog', { name: 'શુભ વિવાહ પડદો' })).not.toBeInTheDocument();
-    expect(screen.queryByText('મોતી ખેંચો')).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: 'Wedding invitation curtain' })).not.toBeInTheDocument();
+    expect(screen.queryByText('Pull the pearl')).not.toBeInTheDocument();
   });
 
   test('supports prefers-reduced-motion without trapping user behind the curtain', async () => {
@@ -72,24 +72,24 @@ describe('CurtainReveal', () => {
 
     const { rerender } = render(<CurtainReveal isOpen={false} onOpen={onOpen} />);
 
-    await user.click(screen.getByRole('button', { name: 'આગળ વધો' }));
+    await user.click(screen.getByRole('button', { name: 'Skip' }));
     expect(onOpen).toHaveBeenCalledTimes(1);
 
     rerender(<CurtainReveal isOpen={true} onOpen={onOpen} />);
-    expect(screen.queryByRole('dialog', { name: 'શુભ વિવાહ પડદો' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: 'Wedding invitation curtain' })).not.toBeInTheDocument();
   });
 
   test('applies pointer-events: none immediately on exit when isOpen becomes true', async () => {
     const { rerender } = render(<CurtainReveal isOpen={false} onOpen={vi.fn()} />);
 
-    const overlay = screen.getByRole('dialog', { name: 'શુભ વિવાહ પડદો' });
+    const overlay = screen.getByRole('dialog', { name: 'Wedding invitation curtain' });
     expect(overlay).not.toHaveStyle({ pointerEvents: 'none' });
 
     rerender(<CurtainReveal isOpen={true} onOpen={vi.fn()} />);
 
     await waitFor(
       () => {
-        const exitingOverlay = screen.queryByRole('dialog', { name: 'શુભ વિવાહ પડદો' });
+        const exitingOverlay = screen.queryByRole('dialog', { name: 'Wedding invitation curtain' });
         if (exitingOverlay) {
           expect(exitingOverlay).toHaveStyle({ pointerEvents: 'none' });
         }
@@ -123,22 +123,22 @@ describe('HeroSection', () => {
     const section = document.getElementById('hero');
     expect(section).toBeInTheDocument();
 
-    expect(screen.getByText('|| શ્રી ગણેશાય નમઃ ||')).toBeInTheDocument();
-    expect(screen.getByText('ચિ. દૃષ્ટિ')).toBeInTheDocument();
-    expect(screen.getByText('ચિ. ધ્રુવિન')).toBeInTheDocument();
-    expect(screen.getByText('તા. ૦૨-૦૨-૨૦૨૭ • વ્યારા')).toBeInTheDocument();
+    expect(screen.getByText('|| Shree Ganeshay Namah ||')).toBeInTheDocument();
+    expect(screen.getByText('Drashti')).toBeInTheDocument();
+    expect(screen.getByText('Dhruvin')).toBeInTheDocument();
+    expect(screen.getByText('February 2, 2027 • Vyara')).toBeInTheDocument();
 
-    expect(screen.getByAltText('શ્રી ગણેશ')).toHaveAttribute(
+    expect(screen.getByAltText('Lord Ganesha')).toHaveAttribute(
       'src',
       '/assets/pdf/ganesha-emblem.png'
     );
-    expect(screen.getByAltText('દૃષ્ટિ અને ધ્રુવિન મંડપ')).toHaveAttribute(
+    expect(screen.getByAltText('Drashti and Dhruvin wedding mandap')).toHaveAttribute(
       'src',
       '/assets/generated/hero-mandap-couple.png'
     );
   });
 
-  test('calls onReplayCurtain when ફરી જુઓ is clicked and onScrollToInvitation when CTA is clicked', async () => {
+  test('calls onReplayCurtain when Replay is clicked and onScrollToInvitation when CTA is clicked', async () => {
     const user = userEvent.setup();
     const onReplayCurtain = vi.fn();
     const onScrollToInvitation = vi.fn();
@@ -150,10 +150,10 @@ describe('HeroSection', () => {
       />
     );
 
-    await user.click(screen.getByRole('button', { name: 'ફરી જુઓ' }));
+    await user.click(screen.getByRole('button', { name: 'Replay' }));
     expect(onReplayCurtain).toHaveBeenCalledTimes(1);
 
-    await user.click(screen.getByRole('button', { name: 'અમારું નિમંત્રણ' }));
+    await user.click(screen.getByRole('button', { name: 'Our Invitation' }));
     expect(onScrollToInvitation).toHaveBeenCalledTimes(1);
   });
 

@@ -14,12 +14,12 @@ describe('generateWeddingIcs', () => {
     expect(ics).toContain('END:VCALENDAR');
   });
 
-  test('includes couple names and Vyara venue with escaped commas and newlines', () => {
+  test('includes English couple names and Vyara venue with escaped commas and newlines', () => {
     const ics = generateWeddingIcs();
 
-    expect(ics).toContain('દૃષ્ટિ');
-    expect(ics).toContain('ધ્રુવિન');
-    expect(ics).toContain('શ્રી તથાસ્તુ રેસિડેન્સી\\,');
+    expect(ics).toContain('Drashti');
+    expect(ics).toContain('Dhruvin');
+    expect(ics).toContain('Shree Tathastu Residency\\,');
     expect(ics).toMatch(/DESCRIPTION:.*\\n/);
     expect(ics).toContain('\r\n');
   });

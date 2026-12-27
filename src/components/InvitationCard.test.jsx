@@ -24,45 +24,45 @@ describe('InvitationCard', () => {
   });
 
   test('initially shows sealed cover with floral artwork, crest seal, and tap button without exposing inside copy', () => {
-    render(<InvitationCard guestName="રમેશભાઈ" />);
+    render(<InvitationCard guestName="Rameshbhai" />);
 
     const section = document.getElementById('invitation');
     expect(section).toBeInTheDocument();
 
     expect(
-      screen.getByRole('button', { name: /ખોલવા માટે ટૅપ કરો/ })
+      screen.getByRole('button', { name: /Tap to Open/ })
     ).toBeInTheDocument();
-    expect(screen.getByAltText('કંકોત્રી ફૂલોનું આવરણ')).toHaveAttribute(
+    expect(screen.getByAltText('Floral wedding invitation cover')).toHaveAttribute(
       'src',
       '/assets/generated/card-floral-cover.png'
     );
-    expect(screen.getByAltText('શુભ વિવાહ મોનોગ્રામ')).toHaveAttribute(
+    expect(screen.getByAltText('Wedding monogram')).toHaveAttribute(
       'src',
       '/assets/pdf/crest-monogram.png'
     );
 
     expect(screen.queryByText(KANKOTRI_DATA.invocations.mhalsha)).not.toBeInTheDocument();
-    expect(screen.queryByText(/વિક્રમ સંવત ૨૦૮૩/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Vikram Samvat 2083/)).not.toBeInTheDocument();
   });
 
   test('clicking seal reveals invocations, personalized guest greeting, poem, and Vikram Samvat 2083 invitation', async () => {
     const user = userEvent.setup();
-    render(<InvitationCard guestName="રમેશભાઈ" />);
+    render(<InvitationCard guestName="Rameshbhai" />);
 
-    await user.click(screen.getByRole('button', { name: /ખોલવા માટે ટૅપ કરો/ }));
+    await user.click(screen.getByRole('button', { name: /Tap to Open/ }));
 
     expect(screen.getByText(KANKOTRI_DATA.invocations.ganesh)).toBeInTheDocument();
     expect(screen.getByText(KANKOTRI_DATA.invocations.mhalsha)).toBeInTheDocument();
     expect(screen.getByText(KANKOTRI_DATA.invocations.mahadev)).toBeInTheDocument();
     expect(screen.getByText(KANKOTRI_DATA.invocations.sachidanand)).toBeInTheDocument();
 
-    expect(screen.getByText('સ્નેહી સ્વજનશ્રી, રમેશભાઈ')).toBeInTheDocument();
+    expect(screen.getByText('Dear Rameshbhai,')).toBeInTheDocument();
 
     for (const line of KANKOTRI_DATA.invitation.poem) {
       expect(screen.getByText(line)).toBeInTheDocument();
     }
 
-    expect(screen.getByText(/વિક્રમ સંવત ૨૦૮૩/)).toBeInTheDocument();
+    expect(screen.getByText(/Vikram Samvat 2083/)).toBeInTheDocument();
     expect(screen.getByText(KANKOTRI_DATA.invitation.muhuratParagraph)).toBeInTheDocument();
   });
 
@@ -70,25 +70,25 @@ describe('InvitationCard', () => {
     const user = userEvent.setup();
     const { unmount } = render(<InvitationCard guestName="" />);
 
-    await user.click(screen.getByRole('button', { name: /ખોલવા માટે ટૅપ કરો/ }));
-    expect(screen.getByText('સ્નેહી સ્વજનશ્રી,')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Tap to Open/ }));
+    expect(screen.getByText('Dear Family & Friends,')).toBeInTheDocument();
     expect(document.getElementById('invitation').textContent).not.toContain('undefined');
     unmount();
 
     render(<InvitationCard />);
-    await user.click(screen.getByRole('button', { name: /ખોલવા માટે ટૅપ કરો/ }));
-    expect(screen.getByText('સ્નેહી સ્વજનશ્રી,')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Tap to Open/ }));
+    expect(screen.getByText('Dear Family & Friends,')).toBeInTheDocument();
     expect(document.getElementById('invitation').textContent).not.toContain('undefined');
   });
 
   test('unseals cleanly under prefers-reduced-motion', async () => {
     mockUseReducedMotion.mockReturnValue(true);
     const user = userEvent.setup();
-    render(<InvitationCard guestName="રમેશભાઈ" />);
+    render(<InvitationCard guestName="Rameshbhai" />);
 
-    await user.click(screen.getByRole('button', { name: /ખોલવા માટે ટૅપ કરો/ }));
+    await user.click(screen.getByRole('button', { name: /Tap to Open/ }));
 
-    expect(screen.getByText('સ્નેહી સ્વજનશ્રી, રમેશભાઈ')).toBeInTheDocument();
+    expect(screen.getByText('Dear Rameshbhai,')).toBeInTheDocument();
     expect(screen.getByText(KANKOTRI_DATA.invitation.muhuratParagraph)).toBeInTheDocument();
   });
 });

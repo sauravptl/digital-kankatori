@@ -22,7 +22,7 @@ function ClockIcon() {
 }
 
 /**
- * Gujarati timeline of wedding ceremonies grouped across February 1 and February 2, 2027.
+ * Timeline of wedding ceremonies grouped across February 1 and February 2, 2027.
  */
 export default function EventsSection() {
   const shouldReduceMotion = Boolean(useReducedMotion());

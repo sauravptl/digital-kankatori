@@ -1,16 +1,7 @@
-const GUJARATI_DIGITS = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
-
-function toGujaratiNumeral(value) {
-  return String(value)
-    .split('')
-    .map((digit) => GUJARATI_DIGITS[Number(digit)] ?? digit)
-    .join('');
-}
-
 export const FEB_2027_CALENDAR = {
-  monthTitle: 'ફેબ્રુઆરી ૨૦૨૭',
-  weddingCaption: 'મંગળવાર, ૨ ફેબ્રુઆરી ૨૦૨૭',
-  weekdays: ['રવિ', 'સોમ', 'મંગળ', 'બુધ', 'ગુરુ', 'શુક્ર', 'શનિ'],
+  monthTitle: 'February 2027',
+  weddingCaption: 'Tuesday, February 2, 2027',
+  weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
   offset: 1,
   totalDays: 28,
   weddingDay: 2,
@@ -18,146 +9,125 @@ export const FEB_2027_CALENDAR = {
     const day = index + 1;
     return {
       day,
-      gujarati: toGujaratiNumeral(day),
+      label: String(day),
       isWeddingDay: day === 2,
     };
   }),
 };
 
 export const KANKOTRI_DATA = {
-  title: 'શુભ વિવાહ',
+  title: 'Wedding Invitation',
   invocations: {
-    ganesh: '|| શ્રી ગણેશાય નમઃ ||',
-    mhalsha: '|| જય મ્હાળશા દેવી ||',
-    mahadev: '|| જય મહાદેવ ||',
-    sachidanand: '|| જય સચ્ચિદાનંદ ||',
+    ganesh: '|| Shree Ganeshay Namah ||',
+    mhalsha: '|| Jai Mhalsha Devi ||',
+    mahadev: '|| Jai Mahadev ||',
+    sachidanand: '|| Jai Sachidanand ||',
   },
   couple: {
-    bride: 'ચિ. દૃષ્ટિ',
-    groom: 'ચિ. ધ્રુવિન',
-    connector: 'ના શુભ લગ્ન',
-    weddingDate: 'તા. ૦૨-૦૨-૨૦૨૭ મંગળવાર',
-    weddingSubtitle: 'તા. ૦૨-૦૨-૨૦૨૭ • વ્યારા',
-    curtainDate: '૦૨ ફેબ્રુઆરી ૨૦૨૭ • વ્યારા',
+    bride: 'Drashti',
+    groom: 'Dhruvin',
+    connector: 'are getting married',
+    weddingDate: 'Tuesday, February 2, 2027',
+    weddingSubtitle: 'February 2, 2027 • Vyara',
+    curtainDate: 'February 2, 2027 • Vyara',
   },
   invitation: {
-    greetingPrefix: 'સ્નેહી સ્વજનશ્રી,',
+    greetingPrefix: 'Dear Family & Friends,',
     poem: [
-      'આ ઓરડા તારા અને તારી કલબલથી પરોઢિયે',
-      'આ આંગણિયા રે જાગતા બધુ રે હવે સુનુ રહેશે,',
-      'તારી સઘળી યાદોની અહીં હવે રોજ નીર રે વહેશે.',
-      'તુ સદાય હસતી રમતી રહેજે, આ ડેલી હમેંશા તારી વાટ રે જોશે',
+      'These rooms and courtyards, once alive with your morning cheer,',
+      'Will now grow quiet as your footsteps part.',
+      'Every sweet memory will draw a loving tear—',
+      'Stay forever smiling; this home will always wait with open heart.',
     ],
     brideIntro:
-      'સહર્ષ જણાવવાનું કે અમારી કુળદેવી માતાજી ની અસીમ કૃપાથી વ્યારા નિવાસી',
+      'With the divine blessings of our Kuldevi Mataji, we joyfully invite you to celebrate the wedding of',
     brideParents:
-      'અ. સૌ. ગાયત્રીબેન અને વિઠોબા વામનરાવ સોનારની જેષ્ઠ સુપુત્રી',
+      'Eldest daughter of Mrs. Gayatriben & Mr. Vithoba Vamanrao Sonar, Vyara',
     groomParents:
-      'વ્યારા નિવાસી અ.સૌ. સીમાબેન અને ઘનશ્યામ કિશનશેઠ સોનીના સુપુત્ર',
+      'Son of Mrs. Seemaben & Mr. Ghanshyam Kishansheth Soni, Vyara',
     muhuratParagraph:
-      'સાથે વિક્રમ સંવત ૨૦૮૩ને પોષ વદ અગિયારસને મંગળવારે તા.૦૨-૦૨-૨૦૨૭ના ગોરજ મુહુર્ત પર નિરધાર્યા છે તો આ શુભ પ્રસંગે નવદંપતિને આશીર્વાદ આપવા આપ સૌ અમુલ્ય અવસરને વધાવશોજી.',
+      'On the auspicious occasion of Vikram Samvat 2083, Posh Vad Ekadashi, Tuesday, February 2, 2027, during the Goraj Muhurat. We warmly invite you and your family to bless the newlyweds and grace this joyous celebration with your presence.',
   },
   calendar: FEB_2027_CALENDAR,
-  eventsHeading: '|| માંગલિક પ્રસંગો ||',
+  eventsHeading: 'Wedding Ceremonies',
   eventDays: [
     {
       date: '01-02-2027',
-      dayTitle: 'સોમવાર, તા. ૦૧-૦૨-૨૦૨૭',
-      tithi: 'પોષ વદ દશમ',
+      dayTitle: 'Monday, February 1, 2027',
+      tithi: 'Posh Vad Dashami',
       events: [
         {
           id: 'ganesh-sthapana',
-          title: 'ગણેશ સ્થાપના / મંડપ મુહુર્ત',
-          dateLabel: 'પોષ વદ દશમ સોમવાર તા.૦૧-૦૨-૨૦૨૭ ના રોજ',
-          time: 'સવારે ૭:૩૦ કલાકે',
+          title: 'Ganesh Sthapana & Mandap Muhurat',
+          dateLabel: 'Monday, February 1, 2027 • Posh Vad Dashami',
+          time: '7:30 AM',
           note: '',
         },
         {
           id: 'haldi',
-          title: 'હલ્દી',
-          dateLabel: 'પોષ વદ દશમ સોમવાર તા.૦૧-૦૨-૨૦૨૭ ના રોજ',
-          time: 'સવારે ૧૧:૦૦ કલાકે',
-          note: 'નિવાસ સ્થાને',
+          title: 'Haldi',
+          dateLabel: 'Monday, February 1, 2027 • Posh Vad Dashami',
+          time: '11:00 AM',
+          note: 'At Residence',
         },
         {
           id: 'sangeet',
-          title: 'સંગીત સંધ્યા',
-          dateLabel: 'પોષ વદ દશમ સોમવાર તા.૦૧-૦૨-૨૦૨૭ ના રોજ',
-          time: 'રાત્રે ૦૯:૦૦ કલાકે',
+          title: 'Sangeet Night',
+          dateLabel: 'Monday, February 1, 2027 • Posh Vad Dashami',
+          time: '9:00 PM',
           note: '',
         },
       ],
     },
     {
       date: '02-02-2027',
-      dayTitle: 'મંગળવાર, તા. ૦૨-૦૨-૨૦૨૭',
-      tithi: 'પોષ વદ અગિયારસ',
+      dayTitle: 'Tuesday, February 2, 2027',
+      tithi: 'Posh Vad Ekadashi',
       events: [
         {
           id: 'hast-melap',
-          title: 'હસ્ત મેળાપ',
-          dateLabel: 'પોષ વદ અગિયારસ મંગળવાર તા.૦૨-૦૨-૨૦૨૭ ના રોજ',
-          time: 'સાંજે ૦૬:૧૫ કલાકે',
+          title: 'Hast Melap',
+          dateLabel: 'Tuesday, February 2, 2027 • Posh Vad Ekadashi',
+          time: '6:15 PM',
           note: '',
         },
         {
           id: 'bhojan',
-          title: 'ભોજન સમારંભ',
-          dateLabel: 'પોષ વદ અગિયારસ મંગળવાર તા.૦૨-૦૨-૨૦૨૭ ના રોજ',
-          time: 'સાંજે ૦૭:૧૫ કલાકે',
+          title: 'Wedding Dinner',
+          dateLabel: 'Tuesday, February 2, 2027 • Posh Vad Ekadashi',
+          time: '7:15 PM',
           note: '',
         },
       ],
     },
   ],
   family: {
-    blessingsTitle: ':: આશીર્વાદ ::',
-    blessings: [
-      'સ્વ. વામનરાવ સોનુશેઠ સોનાર',
-      'ગં.સ્વ. લક્ષ્મીબેન વામનરાવ સોનાર',
-      'સ્વ. સોમનાથશેઠ બાબુરાવશેઠ મૈંદ',
-      'સ્વ. શકુંતલાબેન સોમનાથશેઠ મૈંદ',
-    ],
-    snehadhinTitle: ':: લિ. સ્નેહાધિન ::',
-    snehadhin: [
-      'શ્રી મુકેશભાઈ વામનરાવ સોનાર',
-      'અ.સૌ. કવિતાબેન મુકેશભાઈ સોનાર',
-      'શ્રી વિઠોબા વામનરાવ સોનાર',
-      'અ.સૌ. ગાયત્રીબેન વિઠોબા સોનાર',
-      'શ્રી ભરતભાઈ વામનરાવ સોનાર',
-      'ચિ. રોહન વિઠોબા સોનાર',
-      'શ્રી પ્રતિક મુકેશભાઈ સોનાર',
-      'અ.સૌ. જાગૃતિ પ્રતિક સોનાર',
-      'ચિ. ડેરિક પ્રતિક સોનાર',
-    ],
-    nimantrakTitle: ':: નિમંત્રક ::',
-    nimantrak: 'શ્રી વિઠોબા વામનરાવ સોનાર અને પરિવાર',
-    nimantrakShort: 'શ્રી વિઠોબા વામનરાવ સોનાર',
-    swagatotsukTitle: ':: સ્વાગતોત્સુક ::',
-    swagatotsuk: 'ચિ. રોહન વિઠોબા સોનાર',
+    nimantrakTitle: 'Hosted By:',
+    nimantrak: 'Mr. Vithoba Vamanrao Sonar & Family',
   },
   homeAddress: {
-    lines: ['૧૭, એમ.બી. પાર્ક સોસાયટી,', 'ચીખલી રોડ, વ્યારા - ૩૯૪૬૫૦'],
-    full: '૧૭, એમ.બી. પાર્ક સોસાયટી, ચીખલી રોડ, વ્યારા - ૩૯૪૬૫૦',
+    title: 'Residence',
+    lines: ['17, M.B. Park Society,', 'Chikhli Road, Vyara - 394650'],
+    full: '17, M.B. Park Society, Chikhli Road, Vyara - 394650',
   },
   venue: {
-    title: ':: શુભ સ્થળ ::',
-    name: 'શ્રી તથાસ્તુ રેસિડેન્સી',
+    title: 'Wedding Venue',
+    name: 'Shree Tathastu Residency',
     lines: [
-      'શ્રી તથાસ્તુ રેસિડેન્સી,',
-      'કાનપુરા, મુસા કેનાલ રોડ,',
-      'દેવવીલા સામે, વ્યારા - ૩૯૪૬૫૦',
+      'Shree Tathastu Residency,',
+      'Kanpura, Musa Canal Road,',
+      'Opposite Dev Villa, Vyara - 394650',
     ],
-    full: 'શ્રી તથાસ્તુ રેસિડેન્સી, કાનપુરા, મુસા કેનાલ રોડ, દેવવીલા સામે, વ્યારા - ૩૯૪૬૫૦',
+    full: 'Shree Tathastu Residency, Kanpura, Musa Canal Road, Opposite Dev Villa, Vyara - 394650',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Shree+Tathastu+Residency+Kanpura+Musa+Canal+Road+Vyara+394650',
   },
   phones: ['9979986637', '9016413814'],
   sections: [
-    { id: 'hero', label: 'શુભ વિવાહ' },
-    { id: 'invitation', label: 'અમારું નિમંત્રણ' },
-    { id: 'save-the-date', label: 'તારીખ સાચવો' },
-    { id: 'events', label: 'માંગલિક પ્રસંગો' },
-    { id: 'venue', label: 'શુભ સ્થળ' },
+    { id: 'hero', label: 'Home' },
+    { id: 'invitation', label: 'Our Invitation' },
+    { id: 'save-the-date', label: 'Save the Date' },
+    { id: 'events', label: 'Wedding Ceremonies' },
+    { id: 'venue', label: 'Venue & RSVP' },
   ],
 };

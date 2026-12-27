@@ -24,7 +24,7 @@ export default function HeroSection({ onReplayCurtain, onScrollToInvitation }) {
     <section id="hero" className="hero-section" aria-label={KANKOTRI_DATA.title}>
       <img
         src={assetUrl('assets/generated/hero-mandap-couple.png')}
-        alt="દૃષ્ટિ અને ધ્રુવિન મંડપ"
+        alt="Drashti and Dhruvin wedding mandap"
         className="hero-section__backdrop"
       />
       <div className="hero-section__scrim" aria-hidden="true" />
@@ -79,13 +79,13 @@ export default function HeroSection({ onReplayCurtain, onScrollToInvitation }) {
               <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
               <path d="M3 3v5h5" />
             </svg>
-            <span>ફરી જુઓ</span>
+            <span>Replay</span>
           </button>
         </div>
 
         <img
           src={assetUrl('assets/pdf/ganesha-emblem.png')}
-          alt="શ્રી ગણેશ"
+          alt="Lord Ganesha"
           className="hero-ganesha-emblem"
         />
         <p className="hero-invocation">{KANKOTRI_DATA.invocations.ganesh}</p>
@@ -105,7 +105,7 @@ export default function HeroSection({ onReplayCurtain, onScrollToInvitation }) {
           className="hero-cta-btn"
           onClick={onScrollToInvitation}
         >
-          <span>અમારું નિમંત્રણ</span>
+          <span>Our Invitation</span>
           <svg
             width="15"
             height="15"

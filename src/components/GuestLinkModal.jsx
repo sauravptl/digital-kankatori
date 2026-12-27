@@ -95,15 +95,15 @@ export default function GuestLinkModal({ isOpen = false, onClose }) {
         aria-labelledby={titleId}
       >
         <h2 id={titleId} className="guest-modal-title">
-          મહેમાન લિંક બનાવો
+          Create Guest Link
         </h2>
         <p className="guest-modal-subtitle">
-          મહેમાનનું નામ લખો અને વ્યક્તિગત કંકોત્રી લિંક કૉપી કરો
+          Enter a guest name to copy a personalized invitation link
         </p>
 
         <div>
           <label htmlFor={inputId} className="guest-modal-label">
-            મહેમાનનું નામ
+            Guest Name
           </label>
           <input
             id={inputId}
@@ -111,7 +111,7 @@ export default function GuestLinkModal({ isOpen = false, onClose }) {
             className="guest-modal-input"
             value={guestName}
             onChange={handleNameChange}
-            placeholder="ઉદા. શ્રી રમેશભાઈ પટેલ"
+            placeholder="e.g. Mr. Rameshbhai Patel"
           />
         </div>
 
@@ -119,7 +119,7 @@ export default function GuestLinkModal({ isOpen = false, onClose }) {
           {inviteUrl}
         </div>
 
-        {copied ? <p className="guest-modal-status">કૉપી થઈ ગઈ!</p> : null}
+        {copied ? <p className="guest-modal-status">Copied!</p> : null}
 
         <div className="guest-modal-actions">
           <button
@@ -127,14 +127,14 @@ export default function GuestLinkModal({ isOpen = false, onClose }) {
             className="guest-modal-btn guest-modal-btn--primary"
             onClick={handleCopy}
           >
-            લિંક કૉપી કરો
+            Copy Link
           </button>
           <button
             type="button"
             className="guest-modal-btn guest-modal-btn--secondary"
             onClick={() => onClose?.()}
           >
-            બંધ કરો
+            Close
           </button>
         </div>
       </div>

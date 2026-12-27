@@ -41,7 +41,7 @@ export default function InvitationCard({ guestName = '' }) {
 
   const cleanGuestName = sanitizeGuestName(guestName);
   const greetingLine = cleanGuestName
-    ? `${KANKOTRI_DATA.invitation.greetingPrefix} ${cleanGuestName}`
+    ? `Dear ${cleanGuestName},`
     : KANKOTRI_DATA.invitation.greetingPrefix;
 
   const coverExit = shouldReduceMotion
@@ -62,10 +62,10 @@ export default function InvitationCard({ guestName = '' }) {
     <section
       id="invitation"
       className="invitation-section"
-      aria-label="અમારું નિમંત્રણ"
+      aria-label="Our Invitation"
     >
       <div className="invitation-section__header">
-        <p className="invitation-section__kicker">અમારું નિમંત્રણ</p>
+        <p className="invitation-section__kicker">Our Invitation</p>
       </div>
 
       <div className="invitation-folio-stage">
@@ -80,7 +80,7 @@ export default function InvitationCard({ guestName = '' }) {
             >
               <img
                 src={assetUrl('assets/generated/card-floral-cover.png')}
-                alt="કંકોત્રી ફૂલોનું આવરણ"
+                alt="Floral wedding invitation cover"
                 className="invitation-cover__art"
               />
               <div className="invitation-cover__frame" aria-hidden="true" />
@@ -99,17 +99,17 @@ export default function InvitationCard({ guestName = '' }) {
               <button
                 type="button"
                 className="invitation-seal-btn"
-                aria-label="ખોલવા માટે ટૅપ કરો"
+                aria-label="Tap to Open"
                 onClick={() => setIsUnsealed(true)}
               >
                 <span className="invitation-seal-btn__crest-ring">
                   <img
                     src={assetUrl('assets/pdf/crest-monogram.png')}
-                    alt="શુભ વિવાહ મોનોગ્રામ"
+                    alt="Wedding monogram"
                     className="invitation-cover__crest"
                   />
                 </span>
-                <span className="invitation-seal-btn__hint">ખોલવા માટે ટૅપ કરો</span>
+                <span className="invitation-seal-btn__hint">Tap to Open</span>
               </button>
             </motion.div>
           ) : null}

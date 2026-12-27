@@ -5,45 +5,31 @@ import { buildWhatsAppRsvpUrl } from '../utils/whatsappRsvp';
 import FamilyAndVenue from './FamilyAndVenue';
 
 describe('FamilyAndVenue', () => {
-  test('renders #venue anchor, couple-swing illustration, and all Gujarati family blocks', () => {
+  test('does not render the removed family card section or couple-swing illustration', () => {
     render(<FamilyAndVenue />);
 
     const section = document.getElementById('venue');
     expect(section).toBeInTheDocument();
-
-    const swingImg = screen.getByAltText(/દૃષ્ટિ અને ધ્રુવિન/);
-    expect(swingImg).toHaveAttribute('src', '/assets/pdf/couple-swing.png');
-
-    expect(screen.getByText(KANKOTRI_DATA.family.blessingsTitle)).toBeInTheDocument();
-    for (const elder of KANKOTRI_DATA.family.blessings) {
-      expect(screen.getByText(elder)).toBeInTheDocument();
-    }
-
-    expect(screen.getByText(KANKOTRI_DATA.family.snehadhinTitle)).toBeInTheDocument();
-    for (const member of KANKOTRI_DATA.family.snehadhin) {
-      expect(screen.getAllByText(member).length).toBeGreaterThanOrEqual(1);
-    }
-
-    expect(screen.getByText(KANKOTRI_DATA.family.nimantrakTitle)).toBeInTheDocument();
-    expect(screen.getByText(KANKOTRI_DATA.family.nimantrak)).toBeInTheDocument();
-
-    expect(screen.getByText(KANKOTRI_DATA.family.swagatotsukTitle)).toBeInTheDocument();
-    expect(screen.getAllByText(KANKOTRI_DATA.family.swagatotsuk).length).toBeGreaterThanOrEqual(1);
+    expect(section.querySelector('.family-card')).not.toBeInTheDocument();
+    expect(section.querySelector('img[src*="couple-swing"]')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Blessings/i)).toBeInTheDocument(); // RSVP button label
+    expect(screen.queryByText(/Snehadhin/i)).not.toBeInTheDocument();
   });
 
-  test('renders home address, venue details, Google Maps link, tel: links, and WhatsApp RSVP link', () => {
-    render(<FamilyAndVenue guestName="રમેશભાઈ" />);
+  test('renders residence address, venue details, Google Maps link, tel: links, and WhatsApp RSVP link', () => {
+    render(<FamilyAndVenue guestName="Rameshbhai" />);
 
+    expect(screen.getByText(KANKOTRI_DATA.homeAddress.title)).toBeInTheDocument();
     for (const line of KANKOTRI_DATA.homeAddress.lines) {
       expect(screen.getByText(line)).toBeInTheDocument();
     }
 
     expect(screen.getByText(KANKOTRI_DATA.venue.title)).toBeInTheDocument();
     expect(screen.getByText(KANKOTRI_DATA.venue.name)).toBeInTheDocument();
-    expect(screen.getByText(/કાનપુરા, મુસા કેનાલ રોડ/)).toBeInTheDocument();
-    expect(screen.getByText(/દેવવીલા સામે, વ્યારા - ૩૯૪૬૫૦/)).toBeInTheDocument();
+    expect(screen.getByText(/Kanpura, Musa Canal Road/)).toBeInTheDocument();
+    expect(screen.getByText(/Opposite Dev Villa, Vyara - 394650/)).toBeInTheDocument();
 
-    const mapsLink = screen.getByRole('link', { name: 'નકશામાં જુઓ' });
+    const mapsLink = screen.getByRole('link', { name: 'View on Google Maps' });
     expect(mapsLink).toHaveAttribute('href', KANKOTRI_DATA.venue.mapsUrl);
     expect(mapsLink).toHaveAttribute('target', '_blank');
 
@@ -52,10 +38,10 @@ describe('FamilyAndVenue', () => {
       expect(telLink).toHaveAttribute('href', `tel:${phone}`);
     }
 
-    const rsvpLink = screen.getByRole('link', { name: 'વોટ્સએપ શુભેચ્છા / RSVP' });
+    const rsvpLink = screen.getByRole('link', { name: 'WhatsApp Blessings / RSVP' });
     expect(rsvpLink).toHaveAttribute(
       'href',
-      buildWhatsAppRsvpUrl(KANKOTRI_DATA.phones[0], 'રમેશભાઈ')
+      buildWhatsAppRsvpUrl(KANKOTRI_DATA.phones[0], 'Rameshbhai')
     );
     expect(rsvpLink).toHaveAttribute('target', '_blank');
   });
